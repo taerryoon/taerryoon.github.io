@@ -285,13 +285,16 @@ def render_experience():
         introduction = f'<div class="job-description experience-intro">{paragraphs(intro)}</div>' if intro else ""
         inline_photos = any("photo" in item for role in entry["roles"] for item in role.get("inline_content", []))
         lightbox = photo_lightbox("../../", inline=inline_photos) if images or inline_photos else ""
+        photo_styles = "?v=11" if images or inline_photos else None
+        if entry["slug"] in {"northeast-asia-contents", "republic-of-korea-air-force"}:
+            photo_styles = "?v=12"
         render("experience/" + entry["slug"], entry["company"],
                entry.get("description", f"Roles and responsibilities at {entry['company']}."), f"""
         <article class="shell interior detail experience-detail">
           {back_link("experience")}
           {heading(entry["company"])}{introduction}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{lightbox}
         </article>
-        """, active="experience", stylesheet_query="?v=11" if images or inline_photos else None)
+        """, active="experience", stylesheet_query=photo_styles)
     render("experience", "Experience", "Terry Yoon’s work experience in the United States and South Korea.", f"""
     <div class="shell interior timeline-page">
       {heading("Experience")}

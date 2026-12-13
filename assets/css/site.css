@@ -337,6 +337,7 @@ html { scroll-padding-top: 5.75rem; }
 .job-description p + p { margin-top: 0.85rem; }
 .experience-detail .experience-inline-photo { margin-block: 1.5rem; }
 .experience-detail .experience-photo-contained { --experience-photo-fit: contain; }
+.experience-detail .experience-photo-contained > a { background: light-dark(#edeae6, #2c2926); }
 .experience-detail .experience-photos { grid-template-columns: minmax(0, 1fr); }
 .experience-detail :is(.experience-inline-photo, .experience-photos) a {
   display: block;

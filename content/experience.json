@@ -233,7 +233,7 @@
             "after": 1,
             "photo": "nac02.jpeg",
             "caption": "My temporary visitor pass for TV TOKYO's Seoul Bureau, located in the Maeil Business Newspaper building.",
-            "fit": "contain"
+            "focal_y": 35
           },
           {
             "after": 2,
@@ -251,7 +251,7 @@
             "photo": "nac03.jpeg",
             "caption": "After providing Korean-Japanese interpretation, I visited the National Assembly for the first time to assist with election night coverage.",
             "include_in_knowledge": true,
-            "fit": "contain"
+            "focal_y": 7
           }
         ]
       }
