@@ -13,7 +13,9 @@
   let token;
   let pending;
   let history = [];
+  let lastLanguage;
   let idleStatus = "Connecting to the assistant…";
+  const languageTag = /^[a-z]{2,3}(?:-[A-Za-z]{4})?$/;
 
   function appendInline(element, text) {
     for (const [index, part] of text.split(/\*\*([^*\n]+)\*\*/).entries()) {
@@ -83,7 +85,7 @@
     const body = document.createElement("div");
     body.className = "ask-message-body";
     body.dir = "auto";
-    if (typeof language === "string" && /^[a-z]{2,3}(?:-[A-Za-z]{4})?$/.test(language)) {
+    if (typeof language === "string" && languageTag.test(language)) {
       body.lang = language;
     }
     if (role === "assistant") {
@@ -168,7 +170,8 @@
 
   const messages = {
     rate_limit: "Too many requests. Please try again in a minute.",
-    daily_limit: "The assistant has reached its daily limit. Please try again tomorrow.",
+    ip_daily_limit: "You’ve reached your daily limit of 20 AI requests. Please try again tomorrow.",
+    daily_limit: "The daily AI usage limit has been reached. Please try again tomorrow.",
     verification: "Verification expired or failed. Please try sending again.",
     invalid_request: "The question or conversation is too long. Try a shorter question or start a new conversation.",
     unavailable: "The assistant is temporarily unavailable. Please try again later.",
@@ -178,6 +181,8 @@
     event.preventDefault();
     const question = input.value.trim();
     if (!question || pending) return;
+    status.removeAttribute("lang");
+    status.removeAttribute("dir");
     if (!endpoint) {
       status.textContent = idleStatus;
       return;
@@ -202,16 +207,24 @@
         method: "POST",
         credentials: "omit",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question, history: history.slice(-3), token }),
+        body: JSON.stringify({ question, history, lastLanguage, token }),
         signal: controller.signal,
       });
       const data = await result.json();
-      if (!result.ok) throw new Error(messages[data.code] || messages.unavailable);
+      if (!result.ok) {
+        const error = new Error(messages[data.code] || messages.unavailable);
+        if (data.code === "daily_limit" && typeof data.message === "string" && data.message.length <= 240 &&
+            typeof data.language === "string" && languageTag.test(data.language)) {
+          error.dailyNotice = { message: data.message, language: data.language };
+        }
+        throw error;
+      }
       if (typeof data.answer !== "string" || !Array.isArray(data.sources)) throw new Error(messages.unavailable);
       if (pending !== controller) return;
       const followConversation = isNearBottom();
       appendMessage("assistant", data.answer, data.sources, data.language);
-      history = [...history.slice(-2), { question, answer: data.answer }];
+      history = [...history.slice(-1), { question }];
+      if (typeof data.language === "string" && languageTag.test(data.language)) lastLanguage = data.language;
       status.textContent = "";
       if (followConversation) scrollToLatest();
     } catch (error) {
@@ -219,7 +232,13 @@
       sentMessage.remove();
       if (!transcript.childElementCount) suggestions.hidden = false;
       if (!input.value) input.value = question;
-      status.textContent = Object.values(messages).includes(error.message) ? error.message : messages.unavailable;
+      if (error.dailyNotice) {
+        status.lang = error.dailyNotice.language;
+        status.dir = "auto";
+        status.textContent = error.dailyNotice.message;
+      } else {
+        status.textContent = Object.values(messages).includes(error.message) ? error.message : messages.unavailable;
+      }
     } finally {
       clearTimeout(timer);
       if (pending === controller) {
@@ -251,10 +270,13 @@
     pending?.abort();
     pending = undefined;
     history = [];
+    lastLanguage = undefined;
     input.value = "";
     transcript.replaceChildren();
     suggestions.hidden = false;
     send.disabled = false;
+    status.removeAttribute("lang");
+    status.removeAttribute("dir");
     status.textContent = idleStatus;
     copyStatus.textContent = "";
     if (widget !== undefined) {

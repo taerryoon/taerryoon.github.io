@@ -81,7 +81,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
-        stylesheet_query="?v=4" if path == "ask" else "",
+        stylesheet_query="?v=5" if path == "ask" else "",
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -323,13 +323,14 @@ def render_ask():
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
             </button>
           </div>
+          <p class="ask-usage">Daily usage limits apply. Availability may vary depending on demand.</p>
         </form>
         <p class="ask-copy-status visually-hidden" role="status"></p>
       </section>
       <p class="ask-disclosure meta">AI-generated responses based on information provided by Terry.</p>
       <noscript><p>The AI assistant requires JavaScript. You can still browse <a href="../about/">About</a> and <a href="../experience/">Experience</a>.</p></noscript>
     </div>
-    <script src="../assets/js/ask.js?v=4" defer></script>
+    <script src="../assets/js/ask.js?v=5" defer></script>
     """)
 
 

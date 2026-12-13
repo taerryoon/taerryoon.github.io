@@ -383,6 +383,7 @@ html { scroll-padding-top: 5.75rem; }
 .ask-page {
   --width: 46rem;
   --gutter: clamp(0.85rem, 4vw, 2.5rem);
+  --chat-secondary: light-dark(#5e6065, #b5b7bb);
   padding-block: clamp(2rem, 4.5vw, 3.75rem) clamp(2.75rem, 5vw, 4.75rem);
 }
 .ask-intro { text-align: center; }
@@ -393,7 +394,6 @@ html { scroll-padding-top: 5.75rem; }
   --chat-bubble: light-dark(#ecedef, #353638);
   --chat-input: light-dark(#f7f7f8, #27282b);
   --chat-text: light-dark(#303134, #e1e2e4);
-  --chat-secondary: light-dark(#5e6065, #b5b7bb);
   --chat-border: light-dark(#dadadd, #414245);
   --chat-send: light-dark(#303134, #d4d4d6);
   --chat-send-icon: light-dark(#fff, #202124);
@@ -551,6 +551,11 @@ html { scroll-padding-top: 5.75rem; }
 .ask-send svg { width: 1.25rem; }
 .ask-send:hover { opacity: 0.88; }
 .ask-send:disabled { opacity: 0.55; cursor: default; }
+.ask-usage, .ask-disclosure {
+  color: var(--chat-secondary);
+  font: 400 0.82rem/1.45 var(--sans);
+}
+.ask-usage { margin-block-start: 0.5rem; }
 .ask-disclosure { text-align: center; margin-top: 0.7rem; }
 
 @media (max-width: 36rem) {
