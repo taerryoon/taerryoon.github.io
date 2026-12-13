@@ -81,6 +81,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
+        stylesheet_query="?v=4" if path == "ask" else "",
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -298,29 +299,37 @@ def render_ask():
         <h1>Curious about me?</h1>
         <p>Ask my AI assistant about my background, experiences, skills, or interests.</p>
       </header>
-      <button type="button" class="ask-text-button ask-new" hidden>New conversation</button>
-      <div class="ask-transcript" role="log" aria-label="Conversation" hidden></div>
-      <form class="ask-form" data-config="../assets/data/ask-config.json">
-        <label class="visually-hidden" for="ask-question">Your question</label>
-        <div class="ask-composer">
-          <textarea id="ask-question" rows="2" maxlength="500" placeholder="Ask anything about Terry..." required></textarea>
-          <button class="ask-send" type="submit" aria-label="Send question">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
-          </button>
+      <section class="ask-chat" aria-labelledby="ask-title">
+        <header class="ask-chat-header">
+          <h2 id="ask-title">Portfolio Assistant</h2>
+          <button type="button" class="ask-new">New chat</button>
+        </header>
+        <div class="ask-conversation" role="region" aria-label="Chat history" tabindex="0">
+          <div class="ask-suggestions" role="group" aria-label="Suggested questions">
+            <button type="button">What is Terry's professional background?</button>
+            <button type="button">What did he work on at ICONIX?</button>
+            <button type="button">What languages does Terry speak?</button>
+            <button type="button">What are his professional interests?</button>
+          </div>
+          <div class="ask-transcript" role="log" aria-label="Conversation"></div>
         </div>
-        <div class="ask-verification"></div>
-        <p class="ask-status meta" role="status" aria-live="polite"></p>
-      </form>
-      <div class="ask-suggestions" aria-label="Suggested questions">
-        <button class="ask-text-button" type="button">What is Terry's professional background?</button>
-        <button class="ask-text-button" type="button">What did he work on at ICONIX?</button>
-        <button class="ask-text-button" type="button">What languages does Terry speak?</button>
-        <button class="ask-text-button" type="button">What are his professional interests?</button>
-      </div>
+        <form class="ask-form" data-config="../assets/data/ask-config.json">
+          <div class="ask-verification"></div>
+          <p class="ask-status" role="status"></p>
+          <label class="visually-hidden" for="ask-question">Your question</label>
+          <div class="ask-composer">
+            <textarea id="ask-question" rows="2" maxlength="500" placeholder="Ask anything about Terry..." required></textarea>
+            <button class="ask-send" type="submit" aria-label="Send question">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="ask-copy-status visually-hidden" role="status"></p>
+      </section>
       <p class="ask-disclosure meta">AI-generated responses based on information provided by Terry.</p>
       <noscript><p>The AI assistant requires JavaScript. You can still browse <a href="../about/">About</a> and <a href="../experience/">Experience</a>.</p></noscript>
     </div>
-    <script src="../assets/js/ask.js?v=3" defer></script>
+    <script src="../assets/js/ask.js?v=4" defer></script>
     """)
 
 

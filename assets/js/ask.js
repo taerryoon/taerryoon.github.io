@@ -3,9 +3,11 @@
   const input = form.querySelector("textarea");
   const send = form.querySelector(".ask-send");
   const status = form.querySelector(".ask-status");
+  const conversation = document.querySelector(".ask-conversation");
   const transcript = document.querySelector(".ask-transcript");
   const suggestions = document.querySelector(".ask-suggestions");
   const restart = document.querySelector(".ask-new");
+  const copyStatus = document.querySelector(".ask-copy-status");
   let endpoint;
   let widget;
   let token;
@@ -13,22 +15,88 @@
   let history = [];
   let idleStatus = "Connecting to the assistant…";
 
-  function appendMessage(label, value, sources = [], language) {
+  function appendInline(element, text) {
+    for (const [index, part] of text.split(/\*\*([^*\n]+)\*\*/).entries()) {
+      if (index % 2 === 0) {
+        element.append(part);
+      } else {
+        const strong = document.createElement("strong");
+        strong.textContent = part;
+        element.append(strong);
+      }
+    }
+  }
+
+  function renderAnswer(body, value) {
+    const listPattern = /^\s*(?:([-+*])|(\d+)[.)])\s+(.+)$/;
+    let block;
+    for (const line of value.split(/\r?\n/)) {
+      if (!line.trim()) {
+        block = undefined;
+        continue;
+      }
+      const item = listPattern.exec(line);
+      const tag = !item ? "P" : item[2] ? "OL" : "UL";
+      if (block?.tagName !== tag) {
+        block = document.createElement(tag);
+        if (tag === "OL") block.start = Number(item[2]);
+        body.append(block);
+      }
+      if (item) {
+        const entry = document.createElement("li");
+        appendInline(entry, item[3]);
+        block.append(entry);
+      } else {
+        if (block.hasChildNodes()) block.append("\n");
+        appendInline(block, line);
+      }
+    }
+  }
+
+  function copyResponse(body) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ask-copy";
+    button.textContent = "Copy";
+    button.setAttribute("aria-label", "Copy response");
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(body.innerText);
+        if (!button.isConnected) return;
+        button.textContent = "Copied";
+        copyStatus.textContent = "Response copied.";
+      } catch {
+        if (!button.isConnected) return;
+        copyStatus.textContent = "Could not copy automatically. Select the response text to copy it.";
+        status.textContent = copyStatus.textContent;
+      }
+    });
+    return button;
+  }
+
+  function appendMessage(role, value, sources = [], language) {
     const message = document.createElement("div");
-    message.className = "ask-message";
+    message.className = "ask-message ask-message-" + role;
     const name = document.createElement("div");
-    name.className = "meta";
-    name.textContent = label;
-    const body = document.createElement("p");
+    name.className = role === "assistant" ? "ask-author" : "visually-hidden";
+    name.textContent = role === "assistant" ? "Portfolio Assistant" : "You";
+    const body = document.createElement("div");
+    body.className = "ask-message-body";
+    body.dir = "auto";
     if (typeof language === "string" && /^[a-z]{2,3}(?:-[A-Za-z]{4})?$/.test(language)) {
       body.lang = language;
-      body.dir = "auto";
     }
-    body.textContent = value;
+    if (role === "assistant") {
+      renderAnswer(body, value);
+    } else {
+      const text = document.createElement("p");
+      text.textContent = value;
+      body.append(text);
+    }
     message.append(name, body);
 
     const links = document.createElement("ul");
-    links.className = "ask-sources meta";
+    links.className = "ask-sources";
     for (const source of sources.slice(0, 4)) {
       if (typeof source?.title !== "string" || typeof source.path !== "string" ||
           !/^\/(?:about\/|experience\/(?:[a-z0-9-]+\/)?|blog\/(?:[a-z0-9-]+\/)?)?(?:#[a-z0-9-]+)?$/.test(source.path)) continue;
@@ -40,7 +108,17 @@
       links.append(item);
     }
     if (links.childElementCount) message.append(links);
+    if (role === "assistant") message.append(copyResponse(body));
     transcript.append(message);
+    return message;
+  }
+
+  function isNearBottom() {
+    return conversation.scrollHeight - conversation.clientHeight - conversation.scrollTop < 64;
+  }
+
+  function scrollToLatest() {
+    conversation.scrollTop = conversation.scrollHeight;
   }
 
   async function configure() {
@@ -112,15 +190,12 @@
     const controller = new AbortController();
     pending = controller;
     const timer = setTimeout(() => controller.abort(), 30_000);
-    transcript.hidden = false;
-    restart.hidden = false;
     suggestions.hidden = true;
     send.disabled = true;
     input.value = "";
     status.textContent = "Preparing an answer…";
-    const oldCount = transcript.childElementCount;
-    appendMessage("You", question);
-    const sentMessage = transcript.lastElementChild;
+    const sentMessage = appendMessage("user", question);
+    scrollToLatest();
 
     try {
       const result = await fetch(endpoint, {
@@ -134,13 +209,15 @@
       if (!result.ok) throw new Error(messages[data.code] || messages.unavailable);
       if (typeof data.answer !== "string" || !Array.isArray(data.sources)) throw new Error(messages.unavailable);
       if (pending !== controller) return;
-      appendMessage("Terry’s AI assistant", data.answer, data.sources, data.language);
+      const followConversation = isNearBottom();
+      appendMessage("assistant", data.answer, data.sources, data.language);
       history = [...history.slice(-2), { question, answer: data.answer }];
       status.textContent = "";
+      if (followConversation) scrollToLatest();
     } catch (error) {
       if (pending !== controller) return;
       sentMessage.remove();
-      if (!oldCount) transcript.hidden = true;
+      if (!transcript.childElementCount) suggestions.hidden = false;
       if (!input.value) input.value = question;
       status.textContent = Object.values(messages).includes(error.message) ? error.message : messages.unavailable;
     } finally {
@@ -152,7 +229,7 @@
           token = undefined;
           window.turnstile.reset(widget);
         }
-        input.focus();
+        if (document.activeElement === document.body) input.focus({ preventScroll: true });
       }
     }
   });
@@ -167,7 +244,7 @@
     const button = event.target.closest("button");
     if (button) {
       input.value = button.textContent;
-      input.focus();
+      input.focus({ preventScroll: true });
     }
   });
   restart.addEventListener("click", () => {
@@ -176,16 +253,16 @@
     history = [];
     input.value = "";
     transcript.replaceChildren();
-    transcript.hidden = true;
-    restart.hidden = true;
     suggestions.hidden = false;
     send.disabled = false;
     status.textContent = idleStatus;
+    copyStatus.textContent = "";
     if (widget !== undefined) {
       token = undefined;
       window.turnstile.reset(widget);
     }
-    input.focus();
+    conversation.scrollTop = 0;
+    input.focus({ preventScroll: true });
   });
   configure();
 })();
