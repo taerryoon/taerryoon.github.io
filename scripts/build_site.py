@@ -320,7 +320,7 @@ def render_ask():
       <p class="ask-disclosure meta">AI-generated responses based on information provided by Terry.</p>
       <noscript><p>The AI assistant requires JavaScript. You can still browse <a href="../about/">About</a> and <a href="../experience/">Experience</a>.</p></noscript>
     </div>
-    <script src="../assets/js/ask.js?v=2" defer></script>
+    <script src="../assets/js/ask.js?v=3" defer></script>
     """)
 
 

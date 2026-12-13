@@ -13,13 +13,17 @@
   let history = [];
   let idleStatus = "Connecting to the assistant…";
 
-  function appendMessage(label, value, sources = []) {
+  function appendMessage(label, value, sources = [], language) {
     const message = document.createElement("div");
     message.className = "ask-message";
     const name = document.createElement("div");
     name.className = "meta";
     name.textContent = label;
     const body = document.createElement("p");
+    if (typeof language === "string" && /^[a-z]{2,3}(?:-[A-Za-z]{4})?$/.test(language)) {
+      body.lang = language;
+      body.dir = "auto";
+    }
     body.textContent = value;
     message.append(name, body);
 
@@ -130,7 +134,7 @@
       if (!result.ok) throw new Error(messages[data.code] || messages.unavailable);
       if (typeof data.answer !== "string" || !Array.isArray(data.sources)) throw new Error(messages.unavailable);
       if (pending !== controller) return;
-      appendMessage("Terry’s AI assistant", data.answer, data.sources);
+      appendMessage("Terry’s AI assistant", data.answer, data.sources, data.language);
       history = [...history.slice(-2), { question, answer: data.answer }];
       status.textContent = "";
     } catch (error) {
