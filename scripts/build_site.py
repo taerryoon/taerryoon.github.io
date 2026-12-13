@@ -61,7 +61,7 @@ def back_link(section):
     return f'<a class="back-link" href="../">← All {section}</a>'
 
 
-def render(path, title, description, body, *, active=None, image="terry-yoon.jpg"):
+def render(path, title, description, body, *, active=None, image="terry-yoon.jpg", stylesheet_query=None):
     segments = path.split("/") if path else []
     prefix = "../" * len(segments)
     current = active if active is not None else path
@@ -74,9 +74,10 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
 
     canonical = DOMAIN + (path + "/" if path else "")
     page_title = f"{title} | {NAME}" if path else NAME
-    stylesheet_query = "?v=8" if path == "about" or current == "blog" else {"": "?v=6", "ask": "?v=5"}.get(path, "")
-    if current == "experience" and path not in {"experience/iconix", "experience/billboard-korea"}:
-        stylesheet_query = "?v=9"
+    if stylesheet_query is None:
+        stylesheet_query = "?v=8" if path == "about" or current == "blog" else {"": "?v=6", "ask": "?v=5"}.get(path, "")
+        if current == "experience" and path not in {"experience/iconix", "experience/billboard-korea"}:
+            stylesheet_query = "?v=9"
     result = SHELL.substitute(
         title=escape(page_title),
         description=escape(description),
@@ -193,7 +194,8 @@ def photo_gallery(images, prefix, label, *, contain=False):
           </div>"""
 
 
-def photo_lightbox(prefix):
+def photo_lightbox(prefix, *, inline=False):
+    script_query = "?v=2" if inline else ""
     return f"""
           <dialog class="experience-lightbox" aria-label="Enlarged photograph">
             <form method="dialog">
@@ -201,7 +203,7 @@ def photo_lightbox(prefix):
             </form>
             <div class="experience-lightbox-image"></div>
           </dialog>
-          <script src="{prefix}assets/js/experience-photos.js" defer></script>
+          <script src="{prefix}assets/js/experience-photos.js{script_query}" defer></script>
     """
 
 
@@ -212,6 +214,32 @@ def timeline_dates(dates):
     if end != "Present" and start[-4:] == end[-4:]:
         start = start.rsplit(" ", 1)[0]
     return f"{start} – {end}"
+
+
+def experience_narrative(role, prefix):
+    narrative = role.get("paragraphs", [])
+    insertions = {}
+    for item in role.get("inline_content", []):
+        after = item["after"]
+        if not 1 <= after <= len(narrative):
+            raise ValueError(f"Invalid paragraph number for {role['title']}: {after}")
+        if "photo" in item:
+            key = item["photo"]
+            filename, width, height, _ = IMAGES[key]
+            layout = " experience-inline-portrait" if height > width else ""
+            asset = f"{prefix}assets/images/wix/{escape(filename)}"
+            markup = (f'<figure class="experience-inline-photo{layout}"><a href="{asset}">{photo(key, prefix)}</a>'
+                      f'<figcaption>{escape(item["caption"])}</figcaption></figure>')
+        else:
+            markup = (f'<p class="experience-reference"><a href="{escape(item["url"], quote=True)}" '
+                      f'target="_blank" rel="noopener noreferrer">{escape(item["label"])}</a></p>')
+        insertions.setdefault(after, []).append(markup)
+
+    blocks = []
+    for index, paragraph in enumerate(narrative, start=1):
+        blocks.append(f"<p>{escape(paragraph)}</p>")
+        blocks.extend(insertions.get(index, ()))
+    return "\n".join(blocks)
 
 
 def render_experience():
@@ -238,8 +266,8 @@ def render_experience():
         details = []
         # The source follows the reverse-chronological timeline. Detail pages tell the story in order.
         for role in reversed(entry["roles"]):
-            narrative = role.get("paragraphs", [])
-            description = f'<div class="job-description">{paragraphs(narrative)}</div>' if narrative else ""
+            narrative = experience_narrative(role, "../../")
+            description = f'<div class="job-description">{narrative}</div>' if narrative else ""
             details.append(f"""
             <section class="job-role">
               <h2>{escape(role["title"])}</h2>
@@ -251,13 +279,15 @@ def render_experience():
             </section>""")
         intro = entry.get("intro", [])
         introduction = f'<div class="job-description experience-intro">{paragraphs(intro)}</div>' if intro else ""
+        inline_photos = any("photo" in item for role in entry["roles"] for item in role.get("inline_content", []))
+        lightbox = photo_lightbox("../../", inline=inline_photos) if images or inline_photos else ""
         render("experience/" + entry["slug"], entry["company"],
-               f"Roles and responsibilities at {entry['company']}.", f"""
+               entry.get("description", f"Roles and responsibilities at {entry['company']}."), f"""
         <article class="shell interior detail experience-detail">
           {back_link("experience")}
-          {heading(entry["company"])}{introduction}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{photo_lightbox("../../") if images else ""}
+          {heading(entry["company"])}{introduction}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{lightbox}
         </article>
-        """, active="experience")
+        """, active="experience", stylesheet_query="?v=10" if inline_photos else None)
     render("experience", "Experience", "Terry Yoon’s work experience in the United States and South Korea.", f"""
     <div class="shell interior timeline-page">
       {heading("Experience")}

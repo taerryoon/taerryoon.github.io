@@ -9,7 +9,7 @@
         "location": "West Lafayette, IN"
       },
       {
-        "title": "Trainee",
+        "title": "Student Patroller Trainee",
         "dates": "Sep 2026 - Nov 2026",
         "location": "West Lafayette, IN",
         "paragraphs": [
@@ -21,7 +21,8 @@
           "After successfully completing the required training and assessments, I transitioned into my role as a Student Patroller."
         ]
       }
-    ]
+    ],
+    "description": "Student Patroller Trainee and Student Patroller roles with Purdue Student Security Patrol."
   },
   {
     "company": "Billboard Korea",
@@ -57,6 +58,13 @@
           "Some of the insights aligned with ideas I had previously considered, while others introduced perspectives I had not thought about before.",
           "Due to my academic commitments, I was only able to participate in the first two Breakfast Club events. Nevertheless, it was rewarding to see the initiative continue with additional events in Seoul.",
           "The experience strengthened my interest in the business of sports and demonstrated how an organization can introduce its culture to new audiences while creating meaningful experiences for local fans."
+        ],
+        "inline_content": [
+          {
+            "after": 11,
+            "photo": "mlbkorea_bfc2.jpeg",
+            "caption": "With Seunghwan Oh, my favorite baseball player since childhood, who pitched in the KBO, NPB, and MLB."
+          }
         ]
       }
     ]
@@ -76,6 +84,14 @@
           "I also conducted a longitudinal analysis of 19 years of Character Industry White Papers published by the Korea Creative Content Agency (KOCCA), covering the period from 2007 to 2025. My research focused on domestic and international character awareness, particularly for Pororo and Zanmang Loopy. By examining year-by-year changes in awareness, consumer preferences, and competitive positioning, I explored the factors that may have contributed to shifts in their popularity over time. The resulting research document was used internally as a reference for understanding character IP performance and market trends.",
           "To support international sales and licensing activities, I revised nearly 200 slides of English-language sales materials, improving localization and maintaining consistency in terminology and branding across multiple character properties. These presentation materials were used internally to support international business activities. I also created and standardized English production-credit documentation for 15 seasons of Pororo and Tayo, establishing consistent naming conventions and organized records.",
           "Outside my assigned responsibilities, I took the initiative to develop a shared Google Sheets expense tracker that a fellow intern and I used to monitor café purchases made within the team's allocated budget. Using spreadsheet formulas, I automated product price lookups, per-person spending calculations, monthly individual expense summaries, total purchase quantities, and overall expenditure tracking. This small initiative helped us keep our routine expense records organized and reduced the need for manual calculations."
+        ],
+        "inline_content": [
+          {
+            "after": 4,
+            "photo": "iconix01.jpeg",
+            "caption": "Zanmang Loopy represents a unique IP commercialization model, in which a fan-created internet meme based on Loopy from Pororo the Little Penguin was developed into an official commercial brand by the original production company.",
+            "include_in_knowledge": true
+          }
         ]
       }
     ]
@@ -99,6 +115,13 @@
           "As someone interested in international business and the global expansion of Korean popular culture, I found it particularly interesting to learn about the business side of an industry that is often primarily recognized for its artists and content.",
           "Although I ultimately decided to pursue another internship opportunity, my experience at W KOREA introduced me to the diversity of responsibilities involved in event management and business development.",
           "From supporting baseball fans at a live event to researching international partnerships, I learned that successful business operations often depend on connecting people, information, and opportunities across different environments."
+        ],
+        "inline_content": [
+          {
+            "after": 7,
+            "photo": "wkorea01.jpeg",
+            "caption": "Unfortunately, the CEO wasn't around that day!"
+          }
         ]
       },
       {
@@ -114,6 +137,13 @@
           "During the final days of the event, I transitioned from general admission responsibilities to supporting the VIP area. Although the number of guests was smaller, the experience introduced me to a different level of service expectations, attention to detail, and hospitality operations.",
           "What made this experience particularly enjoyable was the opportunity to combine my personal interest in baseball with practical responsibilities in event marketing and operations.",
           "It also demonstrated how relatively simple analytical tools could improve communication and decision-making in a fast-paced event environment."
+        ],
+        "inline_content": [
+          {
+            "after": 1,
+            "photo": "wkorea02.jpeg",
+            "caption": "With Eric Thames, who played in both the KBO and MLB."
+          }
         ]
       }
     ],
@@ -188,6 +218,29 @@
           "Beyond the practical experience of interpreting in a fast-paced environment, I was fascinated by how the same event could be approached from different cultural and international perspectives.",
           "This experience helped me realize that my professional interests extend beyond marketing. Having grown up around different languages and cultures, I have always been curious about how people in different countries understand the same issues.",
           "Working with an international news team gave me an opportunity to explore that curiosity in a real-world setting and further strengthened my interest in international business, communication, and cross-cultural understanding."
+        ],
+        "inline_content": [
+          {
+            "after": 1,
+            "photo": "nac02.jpeg",
+            "caption": "My temporary visitor pass for TV TOKYO's Seoul Bureau, located in the Maeil Business Newspaper building."
+          },
+          {
+            "after": 2,
+            "photo": "nac01.jpeg",
+            "caption": "As a Korean, covering my own country from the perspective of a foreign correspondent was a unique experience."
+          },
+          {
+            "after": 6,
+            "url": "https://www.youtube.com/watch?v=4C9U95A7AcA",
+            "label": "Watch the original TV TOKYO news coverage"
+          },
+          {
+            "after": 9,
+            "photo": "nac03.jpeg",
+            "caption": "After providing Korean-Japanese interpretation, I visited the National Assembly for the first time to assist with election night coverage.",
+            "include_in_knowledge": true
+          }
         ]
       }
     ]
@@ -232,6 +285,13 @@
           "It was a lighthearted conversation, but it remains one of my favorite memories from my military service. It made me feel that the effort I had invested in my responsibilities had been recognized.",
           "Military service may be an obligation in South Korea, but I wanted my time in the Air Force to be more than simply fulfilling that obligation. I wanted to make the most of the opportunities available to me and leave the organization having contributed something meaningful.",
           "I returned to college with a much greater appreciation for leadership, accountability, continuous improvement, and the importance of developing the people around me."
+        ],
+        "inline_content": [
+          {
+            "after": 9,
+            "photo": "rokaf.jpeg",
+            "caption": "One final salute on the day I completed my military service."
+          }
         ]
       },
       {

@@ -335,6 +335,11 @@ html { scroll-padding-top: 5.75rem; }
 }
 .job-description { margin-top: 1rem; }
 .job-description p + p { margin-top: 0.85rem; }
+.experience-inline-photo { width: fit-content; max-width: 100%; margin-block: 1.5rem; }
+.experience-inline-portrait { max-width: min(100%, 27.5rem); margin-inline: auto; }
+.experience-inline-photo a { display: block; cursor: zoom-in; }
+.experience-inline-photo img { width: auto; max-width: 100%; height: auto; }
+.experience-reference { font-size: 0.9rem; }
 
 .experience-photos {
   display: grid;
@@ -374,7 +379,7 @@ html { scroll-padding-top: 5.75rem; }
 .story section + section { margin-top: 1.75rem; }
 .story figure { margin-block: 1.65rem; }
 .story figure img { width: auto; max-width: 100%; max-height: 48rem; }
-.story figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.875rem; }
+.story figcaption, .experience-inline-photo figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.875rem; }
 .article .story { font-family: var(--serif); font-size: clamp(1.1rem, 1.75vw, 1.25rem); }
 .article .story figure img { max-height: none; }
 .article .chart-link { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }

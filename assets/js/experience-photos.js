@@ -4,7 +4,7 @@
   let openedFrom;
 
   document.addEventListener("click", (event) => {
-    const link = event.target.closest(".experience-photos a");
+    const link = event.target.closest(".experience-photos a, .experience-inline-photo a");
     if (!link || typeof dialog.showModal !== "function" || event.defaultPrevented ||
         event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
