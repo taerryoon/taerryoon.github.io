@@ -196,7 +196,8 @@ html { scroll-padding-top: 5.75rem; }
   --editorial-item: clamp(1.125rem, 1.7vw, 1.25rem);
 }
 .timeline-page h1, .blog-page h1 { font-size: var(--editorial-page); }
-.detail.article h1 { font-size: var(--editorial-title); text-wrap: balance; }
+.detail.article .page-heading { max-width: none; }
+.detail.article h1 { font-size: var(--editorial-title); line-height: 1.16; text-wrap: wrap; }
 .about-page .about-heading {
   margin-bottom: 0.75rem;
   color: var(--ink);
@@ -229,6 +230,13 @@ html { scroll-padding-top: 5.75rem; }
   object-fit: cover;
 }
 .campus-activity .experience-photos img[src$="/lead.webp"] { object-position: center 75%; }
+.campus-activity .experience-photos a[href$="/korebaps_pitching.jpeg"] {
+  overflow: hidden;
+}
+.campus-activity .experience-photos img[src$="/korebaps_pitching.jpeg"] {
+  transform: scale(1.8);
+  transform-origin: 52% 59%;
+}
 .campus-activity .campus-photo-contain img { object-fit: contain; }
 .about-credentials {
   display: grid;
@@ -282,27 +290,14 @@ html { scroll-padding-top: 5.75rem; }
 }
 .timeline-dates { padding-inline-end: 0.65rem; }
 .timeline-link { display: inline-block; color: var(--muted); font-size: 0.875rem; margin-block-start: 0.35rem; }
-.blog-entry, .index-entry { display: block; min-height: 2.75rem; text-decoration: none; }
-.blog-entry:hover h2, .index-entry:hover h2 { text-decoration: underline; }
-.blog-gallery { list-style: none; padding: 0; max-width: 58rem; }
-.blog-gallery > li { border-top: 1px solid var(--line); }
-.blog-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: clamp(1rem, 4vw, 3.25rem);
-  padding-block: 1.5rem;
-}
-.blog-cover {
-  width: clamp(6.5rem, 20vw, 13.5rem);
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-}
-.blog-entry img { transition: opacity 160ms ease; }
-.blog-entry:hover img { opacity: 0.9; }
-.blog-entry h2 { font-size: var(--editorial-title); margin-top: 0.35rem; }
-.blog-entry img[src$="/ai-attendance.png"] { object-fit: contain; }
-.blog-entry img[src$="/bjt.webp"] { object-position: center 17%; }
+.index-entry { display: block; min-height: 2.75rem; text-decoration: none; }
+.index-entry:hover h2 { text-decoration: underline; }
+.blog-archive { list-style: none; padding: 0; }
+.blog-archive > li { border-top: 1px solid var(--line); }
+.blog-entry { display: block; padding-block: 1.35rem 1.5rem; text-decoration: none; }
+.blog-entry h2 { font-size: var(--editorial-title); line-height: 1.2; margin-top: 0.35rem; }
+.blog-read { display: inline-block; color: var(--muted); font-size: 0.875rem; margin-top: 0.5rem; text-decoration: underline; }
+.blog-entry:hover .blog-read { color: var(--accent); }
 
 .index-list { list-style: none; padding: 0; max-width: 58rem; }
 .index-list li { border-top: 1px solid var(--line); }
@@ -602,8 +597,6 @@ html { scroll-padding-top: 5.75rem; }
   .timeline-role + .timeline-role { margin-block-start: 0.35rem; }
   .home h1 { font-size: clamp(2.45rem, 9vw, 3.5rem); }
   .home-portrait { width: min(100%, 27rem); }
-  .blog-entry { grid-template-columns: minmax(0, 1fr); row-gap: 0.95rem; }
-  .blog-cover { width: min(100%, 17rem); }
 }
 
 @media (max-width: 23rem) {

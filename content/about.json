@@ -49,22 +49,22 @@
       "photos": [
         "lead.jpeg"
       ],
-      "display_name": "Delta Sigma Pi",
+      "display_name": "Delta Sigma Pi – Kappa Omega Chapter",
       "dates": "Oct 2024 - Present"
     },
     {
-      "name": "Asian American Association (AAA)",
-      "dates": "Jan 2026 - Present"
-    },
-    {
       "name": "Korean Baseball Players (Korebaps)",
-      "photos": ["korebaps_pitching.jpeg"],
+      "photos": [
+        "korebaps_pitching.jpeg"
+      ],
       "dates": "Aug 2021 - Present"
     },
     {
       "name": "Global Student Ambassador (GSA)",
       "display_name": "Global Student Ambassador",
-      "photos": ["global-ambassador-spring-2026.webp"],
+      "photos": [
+        "global-ambassador-spring-2026.webp"
+      ],
       "contain_photo": true,
       "show_description": false,
       "organization": "Purdue University International Students & Scholars",
@@ -74,6 +74,10 @@
         "I took part in three events and activities sponsored by Global Partnerships and Programs that supported international student engagement and cross-cultural programming. I also completed three professional development activities focused on AI literacy, leadership, and career readiness."
       ],
       "show_organization": false
+    },
+    {
+      "name": "Asian American Association (AAA)",
+      "dates": "Jan 2026 - Present"
     }
   ],
   "skills": {

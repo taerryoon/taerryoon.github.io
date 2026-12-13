@@ -34,12 +34,11 @@ def email_link():
     return f'<a href="mailto:{escape(email)}">Email</a>' if email else ""
 
 
-def photo(key, prefix, *, eager=False, css_class=""):
+def photo(key, prefix, *, eager=False):
     filename, width, height, alt = IMAGES[key]
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    class_attr = f' class="{css_class}"' if css_class else ""
     return (
-        f'<img{class_attr} src="{prefix}assets/images/wix/{filename}" '
+        f'<img src="{prefix}assets/images/wix/{filename}" '
         f'alt="{escape(alt)}" width="{width}" height="{height}" {loading}>'
     )
 
@@ -75,13 +74,14 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
 
     canonical = DOMAIN + (path + "/" if path else "")
     page_title = f"{title} | {NAME}" if path else NAME
+    stylesheet_query = "?v=8" if path == "about" or current == "blog" else {"": "?v=6", "ask": "?v=5"}.get(path, "")
     result = SHELL.substitute(
         title=escape(page_title),
         description=escape(description),
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
-        stylesheet_query={"": "?v=6", "about": "?v=7", "ask": "?v=5"}.get(path, ""),
+        stylesheet_query=stylesheet_query,
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -266,12 +266,11 @@ def render_blog():
     entries = []
     for post in POSTS:
         preview = post.get("preview")
-        thumbnail = photo(preview, "../", css_class="blog-cover") if preview else ""
         entries.append(f"""
         <li><a class="blog-entry" href="{post["slug"]}/">
-          <div><span class="meta">{time_html(post["date"])}</span>
-          <h2>{escape(post["title"])}</h2></div>
-          {thumbnail}
+          <span class="meta">{time_html(post["date"])}</span>
+          <h2>{escape(post["title"])}</h2>
+          <span class="blog-read">Read article</span>
         </a></li>""")
         article = (CONTENT / "posts" / (post["slug"] + ".html")).read_text(encoding="utf-8")
         render("blog/" + post["slug"], post["title"], post["description"], f"""
@@ -286,7 +285,7 @@ def render_blog():
     render("blog", "Blog", intro, f"""
     <div class="shell interior blog-page">
       {heading("Blog", intro)}
-      <ul class="blog-gallery">{"".join(entries)}
+      <ul class="blog-archive">{"".join(entries)}
       </ul>
     </div>
     """)
