@@ -225,10 +225,14 @@ def experience_narrative(role, prefix):
             raise ValueError(f"Invalid paragraph number for {role['title']}: {after}")
         if "photo" in item:
             key = item["photo"]
-            filename, width, height, _ = IMAGES[key]
-            layout = " experience-inline-portrait" if height > width else ""
+            filename = IMAGES[key][0]
+            layout = " experience-photo-contained" if item.get("fit") == "contain" else ""
+            focal_y = item.get("focal_y", 50)
+            if not isinstance(focal_y, int) or not 0 <= focal_y <= 100:
+                raise ValueError(f"Invalid image focal point for {filename}: {focal_y}")
+            position = f' style="--experience-photo-y: {focal_y}%"' if focal_y != 50 else ""
             asset = f"{prefix}assets/images/wix/{escape(filename)}"
-            markup = (f'<figure class="experience-inline-photo{layout}"><a href="{asset}">{photo(key, prefix)}</a>'
+            markup = (f'<figure class="experience-inline-photo{layout}"{position}><a href="{asset}">{photo(key, prefix)}</a>'
                       f'<figcaption>{escape(item["caption"])}</figcaption></figure>')
         else:
             markup = (f'<p class="experience-reference"><a href="{escape(item["url"], quote=True)}" '
@@ -287,7 +291,7 @@ def render_experience():
           {back_link("experience")}
           {heading(entry["company"])}{introduction}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{lightbox}
         </article>
-        """, active="experience", stylesheet_query="?v=10" if inline_photos else None)
+        """, active="experience", stylesheet_query="?v=11" if images or inline_photos else None)
     render("experience", "Experience", "Terry Yoon’s work experience in the United States and South Korea.", f"""
     <div class="shell interior timeline-page">
       {heading("Experience")}

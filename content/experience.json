@@ -63,7 +63,8 @@
           {
             "after": 11,
             "photo": "mlbkorea_bfc2.jpeg",
-            "caption": "With Seunghwan Oh, my favorite baseball player since childhood, who pitched in the KBO, NPB, and MLB."
+            "caption": "With Seunghwan Oh, my favorite baseball player since childhood, who pitched in the KBO, NPB, and MLB.",
+            "focal_y": 57
           }
         ]
       }
@@ -90,7 +91,13 @@
             "after": 4,
             "photo": "iconix01.jpeg",
             "caption": "Zanmang Loopy represents a unique IP commercialization model, in which a fan-created internet meme based on Loopy from Pororo the Little Penguin was developed into an official commercial brand by the original production company.",
-            "include_in_knowledge": true
+            "include_in_knowledge": true,
+            "focal_y": 43
+          },
+          {
+            "after": 6,
+            "photo": "iconix02.jpeg",
+            "caption": "On my last day, I received thoughtful gifts and words of encouragement from my colleagues. A wonderful way to wrap up my internship!"
           }
         ]
       }
@@ -120,7 +127,8 @@
           {
             "after": 7,
             "photo": "wkorea01.jpeg",
-            "caption": "Unfortunately, the CEO wasn't around that day!"
+            "caption": "Unfortunately, the CEO wasn't around that day XD",
+            "focal_y": 96
           }
         ]
       },
@@ -142,7 +150,8 @@
           {
             "after": 1,
             "photo": "wkorea02.jpeg",
-            "caption": "With Eric Thames, who played in both the KBO and MLB."
+            "caption": "With Eric Thames, who played in both the KBO and MLB.",
+            "focal_y": 43
           }
         ]
       }
@@ -223,12 +232,14 @@
           {
             "after": 1,
             "photo": "nac02.jpeg",
-            "caption": "My temporary visitor pass for TV TOKYO's Seoul Bureau, located in the Maeil Business Newspaper building."
+            "caption": "My temporary visitor pass for TV TOKYO's Seoul Bureau, located in the Maeil Business Newspaper building.",
+            "fit": "contain"
           },
           {
             "after": 2,
             "photo": "nac01.jpeg",
-            "caption": "As a Korean, covering my own country from the perspective of a foreign correspondent was a unique experience."
+            "caption": "As a Korean, covering my own country from the perspective of a foreign correspondent was a unique experience.",
+            "focal_y": 89
           },
           {
             "after": 6,
@@ -239,7 +250,8 @@
             "after": 9,
             "photo": "nac03.jpeg",
             "caption": "After providing Korean-Japanese interpretation, I visited the National Assembly for the first time to assist with election night coverage.",
-            "include_in_knowledge": true
+            "include_in_knowledge": true,
+            "fit": "contain"
           }
         ]
       }
@@ -290,7 +302,8 @@
           {
             "after": 9,
             "photo": "rokaf.jpeg",
-            "caption": "One final salute on the day I completed my military service."
+            "caption": "One final salute on the day I completed my military service.",
+            "fit": "contain"
           }
         ]
       },
