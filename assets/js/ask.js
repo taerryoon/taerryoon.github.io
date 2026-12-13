@@ -60,7 +60,7 @@
           const script = document.createElement("script");
           script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
           const timer = setTimeout(() => reject(new Error("verification timed out")), 8000);
-          script.onload = () => window.turnstile.ready(() => { clearTimeout(timer); resolve(); });
+          script.onload = () => { clearTimeout(timer); resolve(); };
           script.onerror = () => { clearTimeout(timer); reject(new Error("verification unavailable")); };
           document.head.append(script);
         });
