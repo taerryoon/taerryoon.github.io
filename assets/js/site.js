@@ -17,14 +17,16 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const themeButton = document.querySelector(".theme-toggle");
-    const themeLabel = themeButton.querySelector("[data-theme-label]");
+    const themeIcon = themeButton.querySelector("use");
+    const iconSource = themeIcon.getAttribute("href").split("#")[0];
     const menuButton = document.querySelector(".menu-toggle");
     const nav = document.querySelector("#site-nav");
 
     function renderTheme() {
       const theme = currentTheme();
       root.dataset.theme = theme;
-      themeLabel.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+      themeIcon.setAttribute("href", iconSource + (theme === "dark" ? "#moon" : "#sun"));
+      themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
     }
 
     themeButton.addEventListener("click", () => {

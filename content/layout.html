@@ -13,8 +13,8 @@
   <meta property="og:url" content="$canonical">
   <meta property="og:image" content="$og_image">
   <link rel="icon" type="image/png" sizes="32x32" href="${prefix}assets/images/favicon.png">
-  <script src="${prefix}assets/js/site.js"></script>
-  <link rel="stylesheet" href="${prefix}assets/css/site.css${stylesheet_query}">
+  <script src="${prefix}assets/js/site.js?v=2"></script>
+  <link rel="stylesheet" href="${prefix}assets/css/site.css?v=14">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -25,8 +25,10 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         $primary_nav
       </nav>
-      <button class="control theme-toggle" type="button" hidden>
-        <span class="theme-symbol" aria-hidden="true"></span><span data-theme-label>Dark mode</span>
+      <button class="control theme-toggle" type="button" aria-label="Switch to dark mode" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <use href="${prefix}assets/images/theme-icons.svg#sun"></use>
+        </svg>
       </button>
     </div>
   </header>

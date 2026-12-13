@@ -127,14 +127,7 @@ html { scroll-padding-top: 5.75rem; }
 }
 .control:hover { color: var(--accent); }
 .menu-toggle { display: none; }
-.theme-toggle { grid-column: 3; grid-row: 1; }
-.theme-symbol {
-  width: 0.85rem;
-  aspect-ratio: 1;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  box-shadow: inset 0.33rem 0 0 currentColor;
-}
+.theme-toggle { grid-column: 3; grid-row: 1; min-inline-size: 2.75rem; }
 
 .home { padding-block: clamp(3rem, 7vw, 6.4rem); }
 .home-feature {
@@ -619,7 +612,6 @@ html { scroll-padding-top: 5.75rem; }
 
 @media (max-width: 23rem) {
   .header-inner { gap: 0 0.6rem; }
-  .theme-symbol { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -61,7 +61,7 @@ def back_link(section):
     return f'<a class="back-link" href="../">← All {section}</a>'
 
 
-def render(path, title, description, body, *, active=None, image="terry-yoon.jpg", stylesheet_query=None):
+def render(path, title, description, body, *, active=None, image="terry-yoon.jpg"):
     segments = path.split("/") if path else []
     prefix = "../" * len(segments)
     current = active if active is not None else path
@@ -74,17 +74,12 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
 
     canonical = DOMAIN + (path + "/" if path else "")
     page_title = f"{title} | {NAME}" if path else NAME
-    if stylesheet_query is None:
-        stylesheet_query = "?v=8" if path == "about" or current == "blog" else {"": "?v=6", "ask": "?v=5"}.get(path, "")
-        if current == "experience" and path not in {"experience/iconix", "experience/billboard-korea"}:
-            stylesheet_query = "?v=9"
     result = SHELL.substitute(
         title=escape(page_title),
         description=escape(description),
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
-        stylesheet_query=stylesheet_query,
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -284,14 +279,13 @@ def render_experience():
         introduction = f'<div class="job-description experience-intro">{paragraphs(intro)}</div>' if intro else ""
         inline_photos = any("photo" in item for role in entry["roles"] for item in role.get("inline_content", []))
         lightbox = photo_lightbox("../../", inline=inline_photos) if images or inline_photos else ""
-        photo_styles = "?v=13" if images or inline_photos else None
         render("experience/" + entry["slug"], entry["company"],
                entry.get("description", f"Roles and responsibilities at {entry['company']}."), f"""
         <article class="shell interior detail experience-detail">
           {back_link("experience")}
           {heading(entry["company"])}{introduction}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{lightbox}
         </article>
-        """, active="experience", stylesheet_query=photo_styles)
+        """, active="experience")
     render("experience", "Experience", "Terry Yoon’s work experience in the United States and South Korea.", f"""
     <div class="shell interior timeline-page">
       {heading("Experience")}
