@@ -81,7 +81,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
-        stylesheet_query="?v=5" if path == "ask" else "",
+        stylesheet_query={"": "?v=6", "ask": "?v=5"}.get(path, ""),
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -107,9 +107,8 @@ def render_home():
     <div class="shell home">
       <section class="home-feature" aria-labelledby="home-title">
         <div class="home-intro">
-          <h1 id="home-title">Hi, I'm Taehoon,</h1>
-          <p class="home-lead home-greeting">but you can call me Terry.</p>
-          <p class="home-lead">I like to keep my feet on the ground and my eyes on the open skies.</p>
+          <h1 id="home-title">Welcome aboard!</h1>
+          <p class="home-lead">Hi, I'm Taehoon, but you can call me Terry.</p>
           <p class="home-lead">I'm curious about how things work, how people connect, and how different perspectives can lead to better decisions.</p>
           <p class="home-links"><a href="about/">A little more about me <span aria-hidden="true">↗</span></a></p>
         </div>

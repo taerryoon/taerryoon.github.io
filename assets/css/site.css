@@ -150,12 +150,10 @@ html { scroll-padding-top: 5.75rem; }
 }
 .home-lead {
   max-width: 31rem;
-  margin-top: clamp(1.2rem, 2.5vw, 2rem);
+  margin-top: clamp(1rem, 2.2vw, 1.55rem);
   font: 400 clamp(1rem, 1.5vw, 1.125rem)/1.65 var(--sans);
 }
-.home-lead + .home-lead { margin-top: 0.85rem; }
-.home-greeting { color: var(--accent); margin-top: 0.35rem; }
-.home-greeting + .home-lead { margin-top: clamp(1.2rem, 2.5vw, 2rem); }
+.home-lead + .home-lead { margin-top: 0.8rem; }
 .home-links a { font-size: 1rem; }
 .home-links, .document-links {
   display: flex;
@@ -592,6 +590,7 @@ html { scroll-padding-top: 5.75rem; }
 
 @media (max-width: 42rem) {
   .home-feature, .campus-activities, .about-credentials, .experience-photos { grid-template-columns: minmax(0, 1fr); }
+  .home-feature { row-gap: clamp(1.6rem, 6vw, 2.25rem); }
   .career-timeline { --date-column: 0.25rem; --timeline-gap: 1.2rem; }
   .timeline-role { grid-template-columns: minmax(0, 1fr); margin-inline-start: calc(var(--date-column) + var(--timeline-gap)); }
   .timeline-role + .timeline-role { margin-block-start: 0.35rem; }
