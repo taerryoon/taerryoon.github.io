@@ -15,6 +15,13 @@
   const currentTheme = () => preference ?? (systemTheme.matches ? "dark" : "light");
   root.dataset.theme = currentTheme();
 
+  function preventPhotoInteraction(event) {
+    if (event.target.matches?.('img[draggable="false"]')) event.preventDefault();
+  }
+
+  document.addEventListener("contextmenu", preventPhotoInteraction);
+  document.addEventListener("dragstart", preventPhotoInteraction);
+
   document.addEventListener("DOMContentLoaded", () => {
     const themeButton = document.querySelector(".theme-toggle");
     const themeIcon = themeButton.querySelector("use");

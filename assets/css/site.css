@@ -50,6 +50,7 @@ p { color: var(--muted); }
 a { color: inherit; text-underline-offset: 0.24em; }
 a:hover { color: var(--accent); }
 img { display: block; width: 100%; height: auto; }
+img[draggable="false"] { -webkit-touch-callout: none; }
 button { font: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 
@@ -211,7 +212,7 @@ html { scroll-padding-top: 5.75rem; }
 .campus-activities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 2rem; }
 .about-page .campus-activity p + p { margin-top: 0.55rem; }
 .campus-activity .experience-photos { margin-top: 0.7rem; }
-.campus-activity .experience-photos a {
+.campus-activity .experience-photos .photo-frame {
   display: block;
   width: min(100%, 18rem);
   max-width: 100%;
@@ -223,7 +224,7 @@ html { scroll-padding-top: 5.75rem; }
   object-fit: cover;
 }
 .campus-activity .experience-photos img[src$="/lead.webp"] { object-position: center 75%; }
-.campus-activity .experience-photos a[href$="/korebaps_pitching.jpeg"] {
+.campus-activity .experience-photos .photo-frame:has(img[src$="/korebaps_pitching.jpeg"]) {
   overflow: hidden;
 }
 .campus-activity .experience-photos img[src$="/korebaps_pitching.jpeg"] {
@@ -330,13 +331,12 @@ html { scroll-padding-top: 5.75rem; }
 .job-description p + p { margin-top: 0.85rem; }
 .experience-detail .experience-inline-photo { margin-block: 1.5rem; }
 .experience-detail .experience-photos { grid-template-columns: minmax(0, 1fr); }
-.experience-detail :is(.experience-inline-photo, .experience-photos) a {
+.experience-detail :is(.experience-inline-photo, .experience-photos) .photo-frame {
   display: block;
   width: 100%;
   max-width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  cursor: zoom-in;
 }
 .experience-detail :is(.experience-inline-photo, .experience-photos) img {
   width: 100%;
@@ -353,31 +353,9 @@ html { scroll-padding-top: 5.75rem; }
   gap: clamp(1rem, 4vw, 2.5rem);
   margin-top: clamp(2.75rem, 6vw, 5rem);
 }
-.experience-photos a { width: fit-content; max-width: 100%; cursor: zoom-in; }
-.experience-photos a:only-child { grid-column: 1 / -1; max-width: min(100%, var(--reading)); }
-.experience-photos img, .experience-lightbox img { width: auto; max-width: 100%; }
-.experience-lightbox {
-  width: fit-content;
-  max-width: min(94vw, 72rem);
-  max-height: 94dvh;
-  padding: 0.75rem;
-  border: 0;
-  background: var(--page);
-  color: var(--ink);
-  overflow: auto;
-}
-.experience-lightbox::backdrop { background: rgb(22 20 18 / 76%); }
-.experience-lightbox form { display: flex; justify-content: flex-end; margin-bottom: 0.5rem; }
-.experience-lightbox button {
-  min-height: 2.75rem;
-  padding-inline: 0.5rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-.experience-lightbox img { max-height: calc(94dvh - 5rem); }
+.experience-photos .photo-frame { width: fit-content; max-width: 100%; }
+.experience-photos .photo-frame:only-child { grid-column: 1 / -1; max-width: min(100%, var(--reading)); }
+.experience-photos img { width: auto; max-width: 100%; }
 
 .story > * + * { margin-top: 1rem; }
 .story section h2 { margin-bottom: 0.5rem; }
@@ -387,7 +365,6 @@ html { scroll-padding-top: 5.75rem; }
 .story figcaption, .experience-inline-photo figcaption { margin-top: 0.55rem; color: var(--muted); font-size: 0.875rem; }
 .article .story { font-family: var(--serif); font-size: clamp(1.1rem, 1.75vw, 1.25rem); }
 .article .story figure img { max-height: none; }
-.article .chart-link { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
 .article .story p { color: var(--ink); }
 /* Ask AI uses its own neutral colors inside the conversation panel. */
 .ask-page {

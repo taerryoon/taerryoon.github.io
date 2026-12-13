@@ -39,7 +39,7 @@ def photo(key, prefix, *, eager=False):
     loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
     return (
         f'<img src="{prefix}assets/images/wix/{filename}" '
-        f'alt="{escape(alt)}" width="{width}" height="{height}" {loading}>'
+        f'alt="{escape(alt)}" width="{width}" height="{height}" {loading} draggable="false">'
     )
 
 
@@ -110,7 +110,7 @@ def render_home():
           <p class="home-lead">I'm curious about how things work, how people connect, and how different perspectives can lead to better decisions.</p>
           <p class="home-links"><a href="about/">A little more about me <span aria-hidden="true">↗</span></a></p>
         </div>
-        <img class="home-portrait" src="assets/images/terry-yoon.jpg" alt="Taehoon Yoon in a dark pinstriped suit" width="800" height="1000" fetchpriority="high">
+        <img class="home-portrait" src="assets/images/terry-yoon.jpg" alt="Taehoon Yoon in a dark pinstriped suit" width="800" height="1000" fetchpriority="high" draggable="false">
       </section>
     </div>
     """)
@@ -120,7 +120,6 @@ def render_about():
     welcome = paragraphs(ABOUT["welcome"][1:])
     overview = paragraphs(ABOUT["overview"])
     activities = []
-    has_photos = any(activity.get("photos") for activity in ABOUT["campus_activities"])
     for activity in ABOUT["campus_activities"]:
         name = activity.get("display_name", activity["name"])
         dates = activity.get("dates")
@@ -169,7 +168,6 @@ def render_about():
           </dl>
         </section>
       </div>
-      {photo_lightbox("../") if has_photos else ""}
     </div>
     """)
 
@@ -178,28 +176,15 @@ def photo_gallery(images, prefix, label, *, contain=False):
     if not images:
         return ""
 
-    links = "\n".join(
-        f'<a href="{prefix}assets/images/wix/{escape(IMAGES[key][0])}">{photo(key, prefix)}</a>'
+    frames = "\n".join(
+        f'<div class="photo-frame">{photo(key, prefix)}</div>'
         for key in images
     )
     gallery_class = "experience-photos campus-photo-contain" if contain else "experience-photos"
     return f"""
           <div class="{gallery_class}" role="group" aria-label="{escape(label)}">
-            {links}
+            {frames}
           </div>"""
-
-
-def photo_lightbox(prefix, *, inline=False):
-    script_query = "?v=2" if inline else ""
-    return f"""
-          <dialog class="experience-lightbox" aria-label="Enlarged photograph">
-            <form method="dialog">
-              <button type="submit" autofocus>Close photo</button>
-            </form>
-            <div class="experience-lightbox-image"></div>
-          </dialog>
-          <script src="{prefix}assets/js/experience-photos.js{script_query}" defer></script>
-    """
 
 
 def timeline_dates(dates):
@@ -225,8 +210,7 @@ def experience_narrative(role, prefix):
             if not isinstance(focal_y, int) or not 0 <= focal_y <= 100:
                 raise ValueError(f"Invalid image focal point for {filename}: {focal_y}")
             position = f' style="--experience-photo-y: {focal_y}%"' if focal_y != 50 else ""
-            asset = f"{prefix}assets/images/wix/{escape(filename)}"
-            markup = (f'<figure class="experience-inline-photo"{position}><a href="{asset}">{photo(key, prefix)}</a>'
+            markup = (f'<figure class="experience-inline-photo"{position}><div class="photo-frame">{photo(key, prefix)}</div>'
                       f'<figcaption>{escape(item["caption"])}</figcaption></figure>')
         else:
             markup = (f'<p class="experience-reference"><a href="{escape(item["url"], quote=True)}" '
@@ -277,13 +261,11 @@ def render_experience():
             </section>""")
         intro = entry.get("intro", [])
         introduction = f'<div class="job-description experience-intro">{paragraphs(intro)}</div>' if intro else ""
-        inline_photos = any("photo" in item for role in entry["roles"] for item in role.get("inline_content", []))
-        lightbox = photo_lightbox("../../", inline=inline_photos) if images or inline_photos else ""
         render("experience/" + entry["slug"], entry["company"],
                entry.get("description", f"Roles and responsibilities at {entry['company']}."), f"""
         <article class="shell interior detail experience-detail">
           {back_link("experience")}
-          {heading(entry["company"])}{introduction}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{lightbox}
+          {heading(entry["company"])}{introduction}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}
         </article>
         """, active="experience")
     render("experience", "Experience", "Terry Yoon’s work experience in the United States and South Korea.", f"""
