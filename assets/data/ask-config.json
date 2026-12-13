@@ -1,4 +1,4 @@
 {
-  "endpoint": null,
-  "turnstileSiteKey": null
+  "endpoint": "https://terry-portfolio-assistant.taerryoon-portfolio.workers.dev/ask",
+  "turnstileSiteKey": "0x4AAAAAAGtKkskeG4HSTAcU"
 }

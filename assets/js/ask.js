@@ -11,7 +11,7 @@
   let token;
   let pending;
   let history = [];
-  let idleStatus = "AI is not connected in this preview.";
+  let idleStatus = "Connecting to the assistant…";
 
   function appendMessage(label, value, sources = []) {
     const message = document.createElement("div");
@@ -40,24 +40,30 @@
   }
 
   async function configure() {
+    status.textContent = idleStatus;
     try {
-      const response = await fetch(form.dataset.config);
+      const response = await fetch(form.dataset.config, { signal: AbortSignal.timeout(8000) });
+      if (!response.ok) throw new Error("configuration unavailable");
       const config = await response.json();
-      if (!config.endpoint) return;
+      if (!config.endpoint) {
+        idleStatus = "The assistant is currently offline.";
+        return;
+      }
       const address = new URL(config.endpoint);
       const loopback = ["localhost", "127.0.0.1"].includes(address.hostname);
-      if (address.username || address.password || address.pathname !== "/ask" ||
-          (address.protocol !== "https:" && !(address.protocol === "http:" && loopback))) return;
-      if (!config.turnstileSiteKey && !(loopback && ["localhost", "127.0.0.1"].includes(location.hostname))) return;
+      const localPreview = loopback && ["localhost", "127.0.0.1"].includes(location.hostname);
+      if (address.username || address.password || address.pathname !== "/ask" || address.search || address.hash ||
+          (address.protocol !== "https:" && !(address.protocol === "http:" && localPreview)) ||
+          (!config.turnstileSiteKey && !localPreview)) throw new Error("invalid configuration");
       if (config.turnstileSiteKey) {
         await new Promise((resolve, reject) => {
           const script = document.createElement("script");
           script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-          script.onload = resolve;
-          script.onerror = reject;
+          const timer = setTimeout(() => reject(new Error("verification timed out")), 8000);
+          script.onload = () => window.turnstile.ready(() => { clearTimeout(timer); resolve(); });
+          script.onerror = () => { clearTimeout(timer); reject(new Error("verification unavailable")); };
           document.head.append(script);
         });
-        await new Promise(resolve => window.turnstile.ready(resolve));
         widget = window.turnstile.render(form.querySelector(".ask-verification"), {
           sitekey: config.turnstileSiteKey,
           action: "ask",
@@ -101,7 +107,7 @@
 
     const controller = new AbortController();
     pending = controller;
-    const timer = setTimeout(() => controller.abort(), 22_000);
+    const timer = setTimeout(() => controller.abort(), 30_000);
     transcript.hidden = false;
     restart.hidden = false;
     suggestions.hidden = true;
