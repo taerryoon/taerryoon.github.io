@@ -310,13 +310,14 @@ html { scroll-padding-top: 5.75rem; }
 .experience-detail {
   padding-top: clamp(2.25rem, 4.8vw, 4.5rem);
 }
-.experience-detail .page-heading { margin-block: 0.75rem 0; }
+.experience-detail .page-heading { margin-block: 0.75rem 0; max-width: none; }
 .experience-detail h1 {
   font-size: var(--editorial-title);
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 .job-role, .story { margin-top: clamp(1.5rem, 4vw, 3rem); }
 .experience-detail .page-heading + .job-role { margin-top: 1.25rem; }
+.experience-intro + .job-role { margin-top: 1.65rem; }
 .job-role + .job-role { border-top: 1px solid var(--line); padding-top: 1.7rem; }
 .experience-detail .job-role h2 { font-size: var(--editorial-item); }
 .job-meta {

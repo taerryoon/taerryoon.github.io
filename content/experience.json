@@ -1,6 +1,6 @@
 [
   {
-    "company": "Purdue University Police Department",
+    "company": "Purdue Student Security Patrol",
     "slug": "purdue-police",
     "roles": [
       {
@@ -9,9 +9,17 @@
         "location": "West Lafayette, IN"
       },
       {
-        "title": "Student Patroller Trainee",
+        "title": "Trainee",
         "dates": "Sep 2026 - Nov 2026",
-        "location": "West Lafayette, IN"
+        "location": "West Lafayette, IN",
+        "paragraphs": [
+          "During the spring semester of 2026, I happened to meet a member of Purdue Student Security Patrol and became interested in learning more about the organization and its responsibilities.",
+          "Having previously served in the Republic of Korea Air Force Military Police, I was naturally drawn to an opportunity that would allow me to apply some of my previous experiences in a college setting while learning about a different approach to public safety.",
+          "I applied for the position and subsequently received an offer during the fall semester of 2026.",
+          "As a trainee, I completed the required training and developed an understanding of the responsibilities, professional expectations, and foundational knowledge associated with the Student Patroller position.",
+          "The experience introduced me to a different organizational environment from the one I had encountered during my military service. It also provided an opportunity to learn how communication, professionalism, and situational awareness contribute to maintaining a safe college community.",
+          "After successfully completing the required training and assessments, I transitioned into my role as a Student Patroller."
+        ]
       }
     ]
   },
@@ -38,8 +46,17 @@
         "dates": "Aug 2026",
         "location": "Seoul, South Korea",
         "paragraphs": [
-          "I helped run MLB Korea Breakfast Club 2, a six-day Tex-Mex-themed event featuring the Houston Astros and Texas Rangers. The event drew at least 150 attendees.",
-          "Afterward, I used Excel to compare advance registrations with actual attendance. The report tracked attendance rates, walk-ins, and patterns among general admission and VIP guests."
+          "Shortly after leaving W KOREA and before beginning my internship at ICONIX, I received a message from one of the organizers of the MLB Korea Breakfast Club asking whether I would be interested in returning to support the next event.",
+          "Having enjoyed my experience at the first event, I gladly accepted the invitation.",
+          "The second Breakfast Club featured a Tex-Mex theme and was held at a restaurant in Itaewon, Seoul. Like the previous event, it provided Korean baseball fans with an opportunity to experience elements of American food, culture, and the baseball community.",
+          "This time, in addition to supporting attendance tracking and event operations, I had an opportunity to take the analysis a step further.",
+          "Building on my previous experience with attendance management, I compared advance registrations with actual attendance and developed visualizations to help communicate participation patterns throughout the event.",
+          "It was an enjoyable opportunity to apply my analytical skills in an environment that combined sports, marketing, hospitality, and fan engagement.",
+          "One of the most valuable aspects of the experience was the opportunity to communicate with MLB professionals and learn more about the business side of professional baseball.",
+          "Having followed baseball for many years as both a player and a fan, I was particularly interested in understanding how a professional sports organization approaches international audiences and develops connections with local communities.",
+          "Some of the insights aligned with ideas I had previously considered, while others introduced perspectives I had not thought about before.",
+          "Due to my academic commitments, I was only able to participate in the first two Breakfast Club events. Nevertheless, it was rewarding to see the initiative continue with additional events in Seoul.",
+          "The experience strengthened my interest in the business of sports and demonstrated how an organization can introduce its culture to new audiences while creating meaningful experiences for local fans."
         ]
       }
     ]
@@ -72,18 +89,36 @@
         "dates": "Jun 2026",
         "location": "Seoul, South Korea",
         "paragraphs": [
-          "For a destination marketing partnership proposal, I studied Germany’s 2.9 million-member K-pop market and compared at least 10 campaigns by artists and tourism boards. I also researched at least 150 aviation, logistics, and transportation companies as potential partners for the Busan-Jinhae Free Economic Zone investment promotion initiative and reached out to media contacts in Mexico about possible collaborations.",
-          "For the Gumball 3000 rally, I helped source hotels in South Korea and Japan. I handled outreach and follow-up with at least 50 hotels and contacted at least 30 potential sponsors, corresponding in Korean, English, and Japanese."
+          "Following the MLB Korea Breakfast Club, I returned to W KOREA's broader business activities and transitioned into a business development role.",
+          "I explored opportunities to connect the popularity of K-pop in Germany with tourism-related initiatives, gaining experience in developing early-stage business proposals based on market research and audience interests.",
+          "While supporting research for an initiative involving the Busan-Jinhae Free Economic Zone, I considered how Busan's geographical position and established transportation infrastructure could inform our approach to potential business partnerships.",
+          "Recognizing the relevance of maritime logistics and aviation-related industries, I conducted research and outreach involving more than 150 industry contacts.",
+          "I also supported preparations related to the Gumball 3000 Rally, which involved international coordination across South Korea and Japan. My responsibilities included researching and contacting accommodation providers and prospective corporate partners in both markets.",
+          "These assignments gave me opportunities to explore how geographical characteristics, industry relationships, and cultural differences influence business development decisions.",
+          "Another memorable experience during my time at W KOREA was visiting HYBE's headquarters. I had the opportunity to hear directly from a HYBE employee about the company's business structure and broader approach to the entertainment industry.",
+          "As someone interested in international business and the global expansion of Korean popular culture, I found it particularly interesting to learn about the business side of an industry that is often primarily recognized for its artists and content.",
+          "Although I ultimately decided to pursue another internship opportunity, my experience at W KOREA introduced me to the diversity of responsibilities involved in event management and business development.",
+          "From supporting baseball fans at a live event to researching international partnerships, I learned that successful business operations often depend on connecting people, information, and opportunities across different environments."
         ]
       },
       {
-        "title": "Sales and Marketing Intern",
+        "title": "Sales & Marketing Intern",
         "dates": "May 2026 - Jun 2026",
         "location": "Seoul, South Korea",
         "paragraphs": [
-          "At an MLB Korea brand activation for at least 300 attendees, I helped with registration, VIP hospitality, attendee services, and on-site operations. I built an automated Google Sheets tracker with checkboxes to standardize check-in and report attendance in real time. The team kept the workflow for a later MLB Korea Breakfast Club event."
+          "My first day at the company was somewhat unexpected. Instead of reporting to the office, I began my internship at the MLB Korea Breakfast Club, a brand event designed to introduce elements of American culture and cuisine to Korean baseball fans.",
+          "As someone who had played and followed baseball for many years, I could hardly have asked for a more interesting way to begin an internship.",
+          "While supporting guest reception, I noticed an opportunity to improve the way attendance information was being managed. When a chef asked how many additional guests were expected to arrive, the existing tracking process made it difficult to provide an immediate answer.",
+          "I proposed using spreadsheet formulas to automate attendance calculations and provide more accessible information about guest arrivals and expected attendance. With approval from the event staff, I developed a system that automatically tracked attendance, remaining expected guests, daily general admission and VIP attendance, and cumulative attendance throughout the event.",
+          "It was particularly rewarding to see elements of the system continue to be used during subsequent events.",
+          "During the final days of the event, I transitioned from general admission responsibilities to supporting the VIP area. Although the number of guests was smaller, the experience introduced me to a different level of service expectations, attention to detail, and hospitality operations.",
+          "What made this experience particularly enjoyable was the opportunity to combine my personal interest in baseball with practical responsibilities in event marketing and operations.",
+          "It also demonstrated how relatively simple analytical tools could improve communication and decision-making in a fast-paced event environment."
         ]
       }
+    ],
+    "intro": [
+      "W KOREA is a South Korean company operating in the meetings, incentives, conferences, and exhibitions (MICE) industry, where I gained experience in event operations, market research, business development, and international stakeholder communication."
     ]
   },
   {
@@ -95,9 +130,21 @@
         "dates": "Oct 2025 - Dec 2025",
         "location": "Costa Mesa, CA - Remote",
         "paragraphs": [
-          "I managed outreach to at least 100 creators. Structured follow-ups helped bring the response rate to about 40%, and I identified at least 20 U.S.-based nano influencers for consumer-brand campaigns. I also analyzed at least 100 social posts across five or more Korean consumer brands to understand audience sentiment and what drove engagement.",
-          "For campaign planning, I turned at least 400 survey responses into 13 or more Excel visualizations and summarized the findings. I compared pricing, positioning, and content formats across at least 10 U.S. food and beverage brands and made six or more recommendations. I also developed at least 10 social media concepts and monthly content plans for Korean food and beverage brands reaching U.S. audiences.",
-          "I built and maintained campaign trackers so teams could coordinate handoffs, track deliverables, and prepare for upcoming work. For a Korea-based public initiative, I combined recurring deliverables into one report with consistent formatting and easier navigation."
+          "As I entered my junior year at Purdue, I began exploring internship opportunities for the following summer. During an interview with Urban Creator, a California-based marketing agency, I learned that the company was also looking for an intern who could work remotely during the fall semester.",
+          "I welcomed the opportunity to gain professional experience in the United States while continuing my college studies.",
+          "Much of my work focused on supporting the promotion of Korean food and beverage products to American consumers. Working within an agency environment, I became increasingly interested in how brands could adapt their marketing strategies to meet client objectives while remaining relevant to audiences from different cultural backgrounds.",
+          "I conducted market research on competing products, consumer preferences, influencer marketing practices, and emerging social media trends in the United States. I also explored how AI tools could support research, brainstorming, and the development of marketing materials.",
+          "One of my most meaningful analytical assignments involved reviewing consumer feedback from a Pepero Day promotional event held in Times Square, New York, on November 11, 2025.",
+          "I organized and analyzed more than 400 pieces of feedback using Microsoft Excel and developed more than 13 data visualizations to communicate the findings. My visualizations were subsequently incorporated into the company's reporting materials.",
+          "This was a particularly rewarding experience because it allowed me to see how information collected from a real marketing event could be transformed into insights that supported business communication and decision-making.",
+          "I also researched emerging social media trends and developed recommendations on how different trends could be applied to individual products. The process of evaluating cultural relevance and consumer behavior would later prove useful during my internship at ICONIX.",
+          "Another memorable experience involved contributing ideas to marketing activities for Shin Ramyun during a period of growing international interest in Korean popular culture.",
+          "While brainstorming promotional concepts, I considered how a brand could acknowledge its promotional presence while making the experience entertaining and relevant to its audience. Taking seasonal context into consideration, I contributed ideas that connected the product with warmth and comfort during the winter.",
+          "I also became more aware of the importance of questioning my own assumptions as a consumer. After an Asian American friend mentioned that regular Shin Ramyun could be perceived as particularly spicy by American consumers, I conducted an informal poll among my friends to explore that observation.",
+          "Their responses encouraged me to consider how different product varieties could appeal to consumers with different preferences. I shared these observations with my colleagues as part of our broader marketing discussions.",
+          "In many ways, my responsibilities at Urban Creator were similar to those I had experienced at Vectorcom. However, the market, audience, and cultural context were different.",
+          "What I learned was that a product familiar to me may be perceived very differently by someone from another cultural background. Effective marketing requires curiosity, research, and a willingness to challenge assumptions rather than relying exclusively on personal experience.",
+          "Urban Creator also gave me an opportunity to further develop my analytical skills and explore practical applications of AI in marketing workflows, experiences that have continued to shape my professional interests."
         ]
       }
     ]
@@ -111,7 +158,14 @@
         "dates": "Jul 2025 - Aug 2025",
         "location": "West Lafayette, IN - Remote",
         "paragraphs": [
-          "I worked on a three-person consulting team at Purdue. We used market research and data analysis to identify challenges at an organization and propose changes to its marketing operations. I presented our final project at a meeting with the organization’s leadership."
+          "During the spring semester of 2025, I applied for an externship opportunity through Purdue University's Daniels School of Business, which I subsequently participated in over the summer.",
+          "The program provided students with an opportunity to collaborate with an actual business and explore solutions to a real business challenge in the Greater Lafayette area.",
+          "Working as part of a three-person team, I contributed to the development of business ideas that considered the opportunities created by Purdue's large student population and its relationship with the surrounding community.",
+          "Our work involved examining the business environment, considering potential customer needs, and developing recommendations for a proposed business concept.",
+          "The experience culminated in a virtual presentation to the participating company's executive leadership team, where we had the opportunity to communicate our ideas and explain the reasoning behind our recommendations.",
+          "What made this experience meaningful was the difference between developing recommendations for an academic assignment and presenting ideas to individuals who were involved in actual business decision-making.",
+          "It encouraged me to think more carefully about the practicality of my recommendations, the needs of stakeholders, and how business ideas could be communicated clearly and persuasively.",
+          "This experience further strengthened my interest in connecting academic knowledge with real-world business challenges."
         ]
       }
     ]
@@ -125,8 +179,15 @@
         "dates": "Jun 2025",
         "location": "Seoul, South Korea",
         "paragraphs": [
-          "At TV Tokyo’s Seoul bureau, I helped cover South Korea’s presidential election for an international audience. The reporting drew on perspectives from the Japan External Trade Organization (JETRO) and Maeil Business Newspaper on Korea–Japan relations.",
-          "On election day, I interpreted between a Japanese reporter and South Korean voters as they shared what they expected from the new leadership."
+          "During my first summer break after returning to Purdue, I had an opportunity to work with Northeast Asia Contents in supporting a TV TOKYO news reporting team visiting Seoul.",
+          "Over approximately four days, I accompanied the production team to various filming locations. Some days began early in the morning and continued until well after midnight. Although the schedule was demanding, it gave me a fascinating opportunity to experience how international news coverage is produced behind the scenes.",
+          "Having previously experienced news primarily as a viewer, I was interested in observing how reporters approached interviews, gathered information, and communicated developments to audiences in another country.",
+          "The team was visiting Seoul to cover South Korea's 21st presidential election. During the assignment, I unexpectedly had the opportunity to provide Korean-Japanese interpretation for interviews with Korean voters.",
+          "I interpreted their responses regarding their expectations for the country's next president, supporting communication between the interviewees and the Japanese reporting team.",
+          "Seeing a portion of the coverage later appear on TV TOKYO's official YouTube channel was particularly rewarding.",
+          "Beyond the practical experience of interpreting in a fast-paced environment, I was fascinated by how the same event could be approached from different cultural and international perspectives.",
+          "This experience helped me realize that my professional interests extend beyond marketing. Having grown up around different languages and cultures, I have always been curious about how people in different countries understand the same issues.",
+          "Working with an international news team gave me an opportunity to explore that curiosity in a real-world setting and further strengthened my interest in international business, communication, and cross-cultural understanding."
         ]
       }
     ]
@@ -140,8 +201,15 @@
         "dates": "Jul 2024",
         "location": "Seoul, South Korea",
         "paragraphs": [
-          "I interned with the Administration Team at the Korean office of Vector Inc., a Tokyo-based public relations and communications agency, and worked alongside the International Business Development Team. I analyzed South Korean social media influencers and negotiated a distribution contract worth at least $3,000 with a major electronics brand through a domestic e-commerce platform.",
-          "To build brand awareness in Japan, I developed a plan for reaching audiences interested in K-pop and Korean culture on major Japanese social media platforms. I also translated weekly business documents into English and reported performance updates to the headquarters in Japan."
+          "With a little over a month remaining between the completion of my military service and my return to Purdue, I wanted to make productive use of that time. This led me to an internship at Vectorcom, an advertising agency headquartered in Tokyo, Japan, with business activities extending across the Asia-Pacific region.",
+          "One of the most memorable aspects of this experience was the opportunity to use Japanese in a professional environment for the first time. Until then, I had primarily used Japanese when communicating with friends I had met at school. Working alongside Japanese colleagues introduced me to a different level of communication, where professionalism, cultural awareness, and attention to language became particularly important.",
+          "This experience would later motivate me to study business Japanese more seriously.",
+          "I initially supported the company by translating business documents into English, which helped me become familiar with its operations and working environment. As I gained a better understanding of the business, I volunteered to develop a Japanese-language business proposal exploring how Korean popular culture could be promoted more effectively among younger audiences in Japan.",
+          "Recognizing the importance of social media in reaching younger consumers, I researched audience behavior, gathered publicly available market data, and developed recommendations to support my proposed approach.",
+          "The proposal went through several rounds of feedback and revision. Through this process, I learned that developing a professional presentation involves much more than putting information onto slides. The choice of colors, consistency of formatting, organization of content, and logical progression of ideas all influence how effectively a recommendation is communicated.",
+          "I also had the opportunity to participate in a meeting with a Singapore-based company and assist with related international business activities.",
+          "Although my internship was relatively short because of my upcoming academic commitments, it was my first opportunity to gain professional experience directly related to my college studies.",
+          "I returned to Purdue with a stronger interest in marketing, international business, and the role of cultural understanding in communicating across markets."
         ]
       }
     ]
@@ -155,7 +223,15 @@
         "dates": "Mar 2024 - Jun 2024",
         "location": "Suwon Air Base, South Korea",
         "paragraphs": [
-          "I developed guidelines to help on-duty personnel in my platoon respond to realistic terrorism scenarios. I completed my mandatory military service and was discharged as a Staff Sergeant (E-5)."
+          "After stepping down from my squad leadership position, I began preparing for my transition back to civilian life and college.",
+          "During this period, one of my supervisors jokingly asked who would continue guiding the team after I completed my military service. Although the comment was intended as a compliment, it made me reflect on the importance of ensuring that knowledge and experience could be passed on to others.",
+          "Together with the colleague who had previously worked with me on improving our team's procedures, I helped develop structured internal training materials based on our accumulated knowledge and experience.",
+          "When new personnel joined the unit, we used these materials to support their training. Rather than encouraging them to memorize procedures without context, I tried to explain the reasoning behind established practices so that they could develop a deeper understanding of their responsibilities.",
+          "I also wanted to ensure that the improvements we had made would remain useful after we were no longer part of the organization.",
+          "Shortly before completing my service, one of my commanders jokingly suggested that I remain in the military as a noncommissioned officer. When I explained that I had already arranged my return to college, he suggested that I come back as an officer instead.",
+          "It was a lighthearted conversation, but it remains one of my favorite memories from my military service. It made me feel that the effort I had invested in my responsibilities had been recognized.",
+          "Military service may be an obligation in South Korea, but I wanted my time in the Air Force to be more than simply fulfilling that obligation. I wanted to make the most of the opportunities available to me and leave the organization having contributed something meaningful.",
+          "I returned to college with a much greater appreciation for leadership, accountability, continuous improvement, and the importance of developing the people around me."
         ]
       },
       {
@@ -163,8 +239,17 @@
         "dates": "Aug 2023 - Mar 2024",
         "location": "Suwon Air Base, South Korea",
         "paragraphs": [
-          "As squad leader, I led a Quick Reaction Force in base protection operations and coordinated personnel during time-sensitive situations. After reviewing equipment limitations, I proposed a change to our standard operating procedures to improve safety and effectiveness. The flight commander approved it, and the platoon adopted it.",
-          "I rebuilt a broken Excel administrative tracker using functions and macros so the platoon could track its records again. I also supported security for a national military parade, coordinating with the Korean Presidential Security Service, Army and Navy Military Police, and National Police Agency."
+          "After my administrative assignment, I returned to operational duties and eventually became a squad leader.",
+          "Taking responsibility for a team was one of the most challenging and rewarding experiences of my military service. When I first assumed the position, I realized that understanding how to perform an individual task was very different from knowing how to guide others through it.",
+          "I began spending additional time studying publicly available educational resources, reviewing authorized training materials, and reflecting on how existing practices could be improved. Rather than accepting established routines without question, I wanted to understand the reasoning behind them.",
+          "While working closely with a junior colleague who shared a similar interest in improving our team's performance, I identified opportunities to refine an existing standard operating procedure. We exchanged feedback, documented our observations, and developed recommendations that I formally presented through the chain of command. Our efforts ultimately contributed to an approved revision of the procedure.",
+          "Another memorable experience was volunteering to provide security support for the Republic of Korea Armed Forces Day ceremony. It was my first opportunity to participate in a large-scale event involving personnel from different branches of the military. Observing how individuals from different organizational backgrounds worked toward a shared objective was particularly interesting to me.",
+          "During my time as a squad leader, I also had an unexpected opportunity to revisit my administrative experience. When an essential spreadsheet became unusable and disrupted routine administrative work, I volunteered to help reconstruct it. Using Excel formulas and macros, I rebuilt its functionality and helped restore the team's ability to manage its records.",
+          "Although administrative work was no longer part of my primary responsibilities, I believed that being a leader also meant helping the organization wherever my skills could make a difference.",
+          "My time as a squad leader concluded following a major organizational readiness exercise. During this period, I had opportunities to take on additional leadership responsibilities that allowed me to observe the organization from a broader perspective.",
+          "Perhaps the most important lesson I learned was how to give people responsibility without unnecessarily restricting their independence. My leadership approach was to establish clear expectations, provide reasonable autonomy, and remain accountable for the decisions made within my team.",
+          "I found that people were often more willing to take ownership of their responsibilities when they felt trusted rather than constantly monitored.",
+          "After returning to Purdue, I took an introductory course in Organizational Behavior. Many of the concepts discussed in class felt familiar because I had already experienced them firsthand. Although a military organization and a business may operate differently, both ultimately depend on people, communication, trust, and effective leadership."
         ]
       },
       {
@@ -172,7 +257,12 @@
         "dates": "Apr 2023 - Aug 2023",
         "location": "Suwon Air Base, South Korea",
         "paragraphs": [
-          "I used Microsoft Office to organize platoon members’ schedules and coordinate administrative tasks with other departments. I also oversaw platoon logistics, including documents and firearms."
+          "After spending some time in my initial operational assignment, I transitioned into an administrative role within my unit.",
+          "Working alongside other administrative personnel, I helped manage documentation, maintain internal records, coordinate schedules, and support the day-to-day administrative requirements of the organization.",
+          "This was also where I began applying the technical skills I had previously developed at Purdue. Having taken a course involving Microsoft Excel before entering the military, I found opportunities to improve existing administrative processes through spreadsheet formulas, filters, and automated calculations.",
+          "One example involved developing a more efficient way to organize internal inventory records and retrieve information. Rather than relying on repeated manual calculations, I structured the spreadsheet so that relevant information could be retrieved and summarized more efficiently.",
+          "The position also required frequent communication with personnel from other departments. Coordinating schedules and responding to requests taught me how to communicate professionally with individuals across different levels of an organizational hierarchy.",
+          "Looking back, this experience was one of my earliest opportunities to recognize the practical value of business technology. Even in an organization far removed from a traditional corporate environment, relatively simple improvements to information management could make everyday operations more efficient."
         ]
       },
       {
@@ -180,7 +270,10 @@
         "dates": "Nov 2022 - Apr 2023",
         "location": "Suwon Air Base, South Korea",
         "paragraphs": [
-          "I patrolled vulnerable areas of the air base and took part in an initial response to terrorism under the direction of my commander and squad leader."
+          "Following my initial training, I was assigned to Suwon Air Base, where I joined a military police unit responsible for supporting base security and emergency response.",
+          "Although I belonged to the Military Police, my initial assignment involved responsibilities that extended beyond conventional policing duties. Much of my early service was dedicated to learning the responsibilities of my unit, becoming familiar with its equipment, and developing the knowledge necessary to operate effectively as part of a team.",
+          "The learning curve was considerable, particularly because military responsibilities require consistency, discipline, and attention to detail under circumstances that are often unfamiliar to new personnel.",
+          "This period helped me understand the importance of individual preparedness and mutual trust. Every member of a team has responsibilities that others depend on, and fulfilling those responsibilities consistently is what allows the larger organization to function effectively."
         ]
       },
       {
@@ -188,7 +281,11 @@
         "dates": "Sep 2022 - Nov 2022",
         "location": "Republic of Korea Air Force Education and Training Command, South Korea",
         "paragraphs": [
-          "I enlisted for mandatory military service and completed basic training at the Republic of Korea Air Force Education and Training Command."
+          "Military service is a significant milestone in the lives of many South Korean men. After completing my first year of college in the United States, I took a leave of absence from Purdue and returned to South Korea to fulfill my military service obligation.",
+          "Among the different branches of the Republic of Korea Armed Forces, I chose the Air Force. I had heard positive things about its organizational culture, and several people around me who had previously served in the Air Force encouraged me to follow the same path.",
+          "My military journey began at the Republic of Korea Air Force Education and Training Command in Jinju, where I spent a little over a month completing basic military training and occupational training before receiving my permanent assignment.",
+          "Having spent much of my life studying abroad, adjusting to military life was a completely different experience. It required me to adapt to a structured environment, work closely with people from diverse backgrounds, and understand what it meant to be accountable not only for myself but also for those around me.",
+          "Upon completing my training, I began my service as a member of the Air Force Military Police."
         ]
       }
     ]
@@ -202,7 +299,12 @@
         "dates": "Jul 2021",
         "location": "Seoul, South Korea",
         "paragraphs": [
-          "During the pandemic, I managed learning environments for at least 30 students and suggested ways to make their study time more effective."
+          "Before applying to colleges in the United States, I attended Usher Institute to prepare for the TOEFL. The institute offered former students who had achieved a certain test score an opportunity to return and work with current students. Having built positive relationships with my instructors during my time there, I was fortunate to receive that opportunity.",
+          "During evening study sessions, I supervised more than 30 students across both in-person and online learning environments. Some students attended remotely because of geographical limitations, so I was responsible for supporting students in both settings while helping maintain a productive learning environment.",
+          "My responsibilities included monitoring vocabulary study sessions, tracking students' academic progress, reporting their performance to the institute's director, and organizing the classroom before and after study sessions.",
+          "What made this experience particularly meaningful was the opportunity to return to a place where I had once been a student and give back to the people who were following a similar path.",
+          "Several of the students I worked with later went on to pursue their college education, and I still keep in touch with some of them today.",
+          "There is a Japanese expression, 恩返し, which describes the act of returning the kindness and support one has received. For me, this experience was exactly that."
         ]
       }
     ]
@@ -216,7 +318,11 @@
         "dates": "Aug 2018",
         "location": "Seoul, South Korea",
         "paragraphs": [
-          "I spoke with users over video calls to identify usability issues. I also proposed a Chinese name for the app, weighing how it sounded alongside what it meant."
+          "Ziktalk was where I began my very first internship, back when I was attending an international high school in China. Having grown up learning and communicating in different languages, I was excited to contribute to the development of a mobile language-learning platform where I could put those experiences to practical use.",
+          "Before the application's official launch, I participated in product testing and identified small but meaningful inconsistencies, including mismatches between language options and their corresponding national flags. I also communicated with users through video calls, gathered their feedback, and helped identify areas where the user experience could be improved.",
+          "Considering the application's name, functionality, and intended audience, I proposed a Chinese-language name for the platform and presented my recommendation directly to the CEO.",
+          "Looking back, this experience introduced me to the idea that speaking another language involves more than simply translating words. Understanding how people from different cultural backgrounds perceive a product can be just as important as the product itself.",
+          "It was my first opportunity to apply something I had learned outside the classroom to a real business environment."
         ]
       }
     ]

@@ -75,6 +75,8 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
     canonical = DOMAIN + (path + "/" if path else "")
     page_title = f"{title} | {NAME}" if path else NAME
     stylesheet_query = "?v=8" if path == "about" or current == "blog" else {"": "?v=6", "ask": "?v=5"}.get(path, "")
+    if current == "experience" and path not in {"experience/iconix", "experience/billboard-korea"}:
+        stylesheet_query = "?v=9"
     result = SHELL.substitute(
         title=escape(page_title),
         description=escape(description),
@@ -234,7 +236,8 @@ def render_experience():
           <a class="timeline-link" href="{entry["slug"]}/" aria-label="View experience at {company}">View experience</a>
         </li>""")
         details = []
-        for role in entry["roles"]:
+        # The source follows the reverse-chronological timeline. Detail pages tell the story in order.
+        for role in reversed(entry["roles"]):
             narrative = role.get("paragraphs", [])
             description = f'<div class="job-description">{paragraphs(narrative)}</div>' if narrative else ""
             details.append(f"""
@@ -246,11 +249,13 @@ def render_experience():
               </div>
               {description}
             </section>""")
+        intro = entry.get("intro", [])
+        introduction = f'<div class="job-description experience-intro">{paragraphs(intro)}</div>' if intro else ""
         render("experience/" + entry["slug"], entry["company"],
                f"Roles and responsibilities at {entry['company']}.", f"""
         <article class="shell interior detail experience-detail">
           {back_link("experience")}
-          {heading(entry["company"])}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{photo_lightbox("../../") if images else ""}
+          {heading(entry["company"])}{introduction}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{photo_lightbox("../../") if images else ""}
         </article>
         """, active="experience")
     render("experience", "Experience", "Terry Yoon’s work experience in the United States and South Korea.", f"""
