@@ -1,0 +1,224 @@
+[
+  {
+    "company": "Purdue University Police Department",
+    "slug": "purdue-police",
+    "roles": [
+      {
+        "title": "Student Patroller",
+        "dates": "Nov 2026 - Present",
+        "location": "West Lafayette, IN"
+      },
+      {
+        "title": "Student Patroller Trainee",
+        "dates": "Sep 2026 - Nov 2026",
+        "location": "West Lafayette, IN"
+      }
+    ]
+  },
+  {
+    "company": "Billboard Korea",
+    "slug": "billboard-korea",
+    "roles": [
+      {
+        "title": "BEATNA Ambassador",
+        "dates": "Aug 2026 - Present",
+        "location": "Seoul, South Korea - Remote",
+        "paragraphs": [
+          "As a BEATNA Ambassador, I support Billboard Korea’s efforts to reach student communities and people interested in K-pop and Korean culture. My work focuses on campus outreach and community engagement at Purdue University."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "MKMC",
+    "slug": "mkmc",
+    "roles": [
+      {
+        "title": "Event Staff",
+        "dates": "Aug 2026",
+        "location": "Seoul, South Korea",
+        "paragraphs": [
+          "I helped run MLB Korea Breakfast Club 2, a six-day Tex-Mex-themed event featuring the Houston Astros and Texas Rangers. The event drew at least 150 attendees.",
+          "Afterward, I used Excel to compare advance registrations with actual attendance. The report tracked attendance rates, walk-ins, and patterns among general admission and VIP guests."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "ICONIX",
+    "slug": "iconix",
+    "roles": [
+      {
+        "title": "IP Licensing Intern",
+        "dates": "Jul 2026 - Aug 2026",
+        "location": "Seongnam, South Korea",
+        "paragraphs": [
+          "ICONIX is a South Korean animation and entertainment company best known for its character franchises, including Pororo the Little Penguin and Tayo the Little Bus. Its business spans animation production, character licensing, merchandising, and international distribution.",
+          "As an IP Licensing Intern, I supported the company's international licensing and business development initiatives, focusing on market research, prospective partner evaluation, competitive analysis, and the localization of business materials.",
+          "To identify potential partners for ICONIX's character properties, I researched 99 licensing companies across more than 20 countries. I compared their business models, product categories, distribution channels, licensing experience, and competitive positioning to develop partnership recommendations based on brand fit, market potential, distribution capabilities, and target audiences.",
+          "I also conducted a longitudinal analysis of 19 years of Character Industry White Papers published by the Korea Creative Content Agency (KOCCA), covering the period from 2007 to 2025. My research focused on domestic and international character awareness, particularly for Pororo and Zanmang Loopy. By examining year-by-year changes in awareness, consumer preferences, and competitive positioning, I explored the factors that may have contributed to shifts in their popularity over time. The resulting research document was used internally as a reference for understanding character IP performance and market trends.",
+          "To support international sales and licensing activities, I revised nearly 200 slides of English-language sales materials, improving localization and maintaining consistency in terminology and branding across multiple character properties. These presentation materials were used internally to support international business activities. I also created and standardized English production-credit documentation for 15 seasons of Pororo and Tayo, establishing consistent naming conventions and organized records.",
+          "Outside my assigned responsibilities, I took the initiative to develop a shared Google Sheets expense tracker that a fellow intern and I used to monitor café purchases made within the team's allocated budget. Using spreadsheet formulas, I automated product price lookups, per-person spending calculations, monthly individual expense summaries, total purchase quantities, and overall expenditure tracking. This small initiative helped us keep our routine expense records organized and reduced the need for manual calculations."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "W KOREA",
+    "slug": "w-korea",
+    "roles": [
+      {
+        "title": "Business Development Assistant",
+        "dates": "Jun 2026",
+        "location": "Seoul, South Korea",
+        "paragraphs": [
+          "For a destination marketing partnership proposal, I studied Germany’s 2.9 million-member K-pop market and compared at least 10 campaigns by artists and tourism boards. I also researched at least 150 aviation, logistics, and transportation companies as potential partners for the Busan-Jinhae Free Economic Zone investment promotion initiative and reached out to media contacts in Mexico about possible collaborations.",
+          "For the Gumball 3000 rally, I helped source hotels in South Korea and Japan. I handled outreach and follow-up with at least 50 hotels and contacted at least 30 potential sponsors, corresponding in Korean, English, and Japanese."
+        ]
+      },
+      {
+        "title": "Sales and Marketing Intern",
+        "dates": "May 2026 - Jun 2026",
+        "location": "Seoul, South Korea",
+        "paragraphs": [
+          "At an MLB Korea brand activation for at least 300 attendees, I helped with registration, VIP hospitality, attendee services, and on-site operations. I built an automated Google Sheets tracker with checkboxes to standardize check-in and report attendance in real time. The team kept the workflow for a later MLB Korea Breakfast Club event."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Urban Creator Inc.",
+    "slug": "urban-creator",
+    "roles": [
+      {
+        "title": "Marketing Intern",
+        "dates": "Oct 2025 - Dec 2025",
+        "location": "Costa Mesa, CA - Remote",
+        "paragraphs": [
+          "I managed outreach to at least 100 creators. Structured follow-ups helped bring the response rate to about 40%, and I identified at least 20 U.S.-based nano influencers for consumer-brand campaigns. I also analyzed at least 100 social posts across five or more Korean consumer brands to understand audience sentiment and what drove engagement.",
+          "For campaign planning, I turned at least 400 survey responses into 13 or more Excel visualizations and summarized the findings. I compared pricing, positioning, and content formats across at least 10 U.S. food and beverage brands and made six or more recommendations. I also developed at least 10 social media concepts and monthly content plans for Korean food and beverage brands reaching U.S. audiences.",
+          "I built and maintained campaign trackers so teams could coordinate handoffs, track deliverables, and prepare for upcoming work. For a Korea-based public initiative, I combined recurring deliverables into one report with consistent formatting and easier navigation."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Purdue University Daniels School of Business",
+    "slug": "daniels-school-of-business",
+    "roles": [
+      {
+        "title": "Summer 2025 Extern",
+        "dates": "Jul 2025 - Aug 2025",
+        "location": "West Lafayette, IN - Remote",
+        "paragraphs": [
+          "I worked on a three-person consulting team at Purdue. We used market research and data analysis to identify challenges at an organization and propose changes to its marketing operations. I presented our final project at a meeting with the organization’s leadership."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Northeast Asia Contents",
+    "slug": "northeast-asia-contents",
+    "roles": [
+      {
+        "title": "Field Director Assistant",
+        "dates": "Jun 2025",
+        "location": "Seoul, South Korea",
+        "paragraphs": [
+          "At TV Tokyo’s Seoul bureau, I helped cover South Korea’s presidential election for an international audience. The reporting drew on perspectives from the Japan External Trade Organization (JETRO) and Maeil Business Newspaper on Korea–Japan relations.",
+          "On election day, I interpreted between a Japanese reporter and South Korean voters as they shared what they expected from the new leadership."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Vectorcom Inc.",
+    "slug": "vectorcom",
+    "roles": [
+      {
+        "title": "Administrative Intern",
+        "dates": "Jul 2024",
+        "location": "Seoul, South Korea",
+        "paragraphs": [
+          "I interned with the Administration Team at the Korean office of Vector Inc., a Tokyo-based public relations and communications agency, and worked alongside the International Business Development Team. I analyzed South Korean social media influencers and negotiated a distribution contract worth at least $3,000 with a major electronics brand through a domestic e-commerce platform.",
+          "To build brand awareness in Japan, I developed a plan for reaching audiences interested in K-pop and Korean culture on major Japanese social media platforms. I also translated weekly business documents into English and reported performance updates to the headquarters in Japan."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Republic of Korea Air Force",
+    "slug": "republic-of-korea-air-force",
+    "roles": [
+      {
+        "title": "Military Police",
+        "dates": "Mar 2024 - Jun 2024",
+        "location": "Suwon Air Base, South Korea",
+        "paragraphs": [
+          "I developed guidelines to help on-duty personnel in my platoon respond to realistic terrorism scenarios. I completed my mandatory military service and was discharged as a Staff Sergeant (E-5)."
+        ]
+      },
+      {
+        "title": "Squad Leader",
+        "dates": "Aug 2023 - Mar 2024",
+        "location": "Suwon Air Base, South Korea",
+        "paragraphs": [
+          "As squad leader, I led a Quick Reaction Force in base protection operations and coordinated personnel during time-sensitive situations. After reviewing equipment limitations, I proposed a change to our standard operating procedures to improve safety and effectiveness. The flight commander approved it, and the platoon adopted it.",
+          "I rebuilt a broken Excel administrative tracker using functions and macros so the platoon could track its records again. I also supported security for a national military parade, coordinating with the Korean Presidential Security Service, Army and Navy Military Police, and National Police Agency."
+        ]
+      },
+      {
+        "title": "Administrative Clerk",
+        "dates": "Apr 2023 - Aug 2023",
+        "location": "Suwon Air Base, South Korea",
+        "paragraphs": [
+          "I used Microsoft Office to organize platoon members’ schedules and coordinate administrative tasks with other departments. I also oversaw platoon logistics, including documents and firearms."
+        ]
+      },
+      {
+        "title": "Rifleman",
+        "dates": "Nov 2022 - Apr 2023",
+        "location": "Suwon Air Base, South Korea",
+        "paragraphs": [
+          "I patrolled vulnerable areas of the air base and took part in an initial response to terrorism under the direction of my commander and squad leader."
+        ]
+      },
+      {
+        "title": "Airman Basic",
+        "dates": "Sep 2022 - Nov 2022",
+        "location": "Republic of Korea Air Force Education and Training Command, South Korea",
+        "paragraphs": [
+          "I enlisted for mandatory military service and completed basic training at the Republic of Korea Air Force Education and Training Command."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Usher Institute",
+    "slug": "usher-institute",
+    "roles": [
+      {
+        "title": "Manager-Supervisor",
+        "dates": "Jul 2021",
+        "location": "Seoul, South Korea",
+        "paragraphs": [
+          "During the pandemic, I managed learning environments for at least 30 students and suggested ways to make their study time more effective."
+        ]
+      }
+    ]
+  },
+  {
+    "company": "ZikTalk",
+    "slug": "ziktalk",
+    "roles": [
+      {
+        "title": "Application Launching Staff",
+        "dates": "Aug 2018",
+        "location": "Seoul, South Korea",
+        "paragraphs": [
+          "I spoke with users over video calls to identify usability issues. I also proposed a Chinese name for the app, weighing how it sounded alongside what it meant."
+        ]
+      }
+    ]
+  }
+]

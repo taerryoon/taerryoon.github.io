@@ -1,0 +1,108 @@
+{
+  "welcome": [
+    "Hi! Welcome to my webpage.",
+    "My name is Terry, and I'm from Seoul, South Korea.",
+    "I attended high school in China, experienced both local and international schools, and am now pursuing my degree in Marketing with a concentration in Data Analytics at Purdue University in the United States.",
+    "Through my international experiences, I became passionate about connecting global audiences through marketing and data-driven storytelling.",
+    "I enjoy exploring how culture, creativity, and analytics come together to shape global brands."
+  ],
+  "overview": [
+    "I’m a Marketing senior at Purdue University with a concentration in Data Analytics, graduating in May 2027. My experience spans marketing analytics, market research, business development, experiential marketing, and IP licensing across the U.S. and South Korea.",
+    "I have worked on projects involving influencer and content performance analysis, consumer survey data, international market research, competitive analysis, sponsorship and partner prospecting, and event attendance reporting. I have also built Excel and Google Sheets reporting tools to translate operational and marketing data into clearer insights for decision-making.",
+    "My experience also includes supporting international business development, evaluating prospective partners across multiple markets, developing cross-cultural marketing recommendations, and contributing to brand activations in sports, media, and entertainment. I have also researched global licensing opportunities, analyzed character IP market trends, and supported the localization of international sales materials.",
+    "Across these experiences, I have developed a strong interest in using data, market insight, and cross-cultural understanding to help brands identify growth opportunities and connect with consumers across markets.",
+    "Having studied and worked across the U.S. and South Korea, I am particularly interested in opportunities involving U.S. and East Asian markets. I speak Korean, English, Japanese, and Mandarin Chinese, and have hands-on experience working across both analytical and execution-focused marketing functions."
+  ],
+  "credentials": [
+    {
+      "name": "Google AI Professional Certificate",
+      "issuer": "Google"
+    },
+    {
+      "name": "Introduction to R",
+      "issuer": "Great Learning"
+    },
+    {
+      "name": "Driver's License",
+      "issuer": "Indiana Bureau of Motor Vehicles"
+    },
+    {
+      "name": "BJT Business Japanese Proficiency Test — J2",
+      "issuer": "The Japan Kanji Aptitude Testing Foundation"
+    },
+    {
+      "name": "Google Analytics Certification",
+      "issuer": "Google Digital Academy (Skillshop)"
+    },
+    {
+      "name": "HSK (Chinese Proficiency Test) — Level 5",
+      "issuer": "Chinese Testing International"
+    },
+    {
+      "name": "Microsoft Excel 2019 Advanced",
+      "issuer": "Pearson"
+    }
+  ],
+  "campus_activities": [
+    {
+      "name": "Delta Sigma Pi, Professional Business Fraternity",
+      "photos": [
+        "lead.jpeg"
+      ],
+      "display_name": "Delta Sigma Pi",
+      "dates": "Oct 2024 - Present"
+    },
+    {
+      "name": "Asian American Association (AAA)",
+      "dates": "Jan 2026 - Present"
+    },
+    {
+      "name": "Korean Baseball Players (Korebaps)",
+      "dates": "Aug 2021 - Present"
+    },
+    {
+      "name": "Global Student Ambassador (GSA)",
+      "display_name": "Global Student Ambassador",
+      "show_description": false,
+      "organization": "Purdue University International Students & Scholars",
+      "dates": "Jan 2026 - May 2026",
+      "paragraphs": [
+        "On the Social Media and Marketing Committee, I helped share practical information for international students through Purdue’s International Students & Scholars social channels. At events, I assisted with check-in and reformatted the Excel attendance trackers to make them easier to read.",
+        "I took part in three events and activities sponsored by Global Partnerships and Programs that supported international student engagement and cross-cultural programming. I also completed three professional development activities focused on AI literacy, leadership, and career readiness."
+      ],
+      "show_organization": false
+    }
+  ],
+  "skills": {
+    "Business & Strategy": [
+      "Market Research",
+      "Competitive Analysis",
+      "Business Development",
+      "IP Licensing Research"
+    ],
+    "Data & Analytics": [
+      "Data Analysis",
+      "Data Visualization",
+      "Survey Analysis",
+      "Spreadsheet Automation"
+    ],
+    "Operations & Collaboration": [
+      "Stakeholder Coordination",
+      "Project Coordination",
+      "Event Operations",
+      "Process Improvement"
+    ],
+    "Tools & Technology": [
+      "Microsoft Excel",
+      "Google Sheets",
+      "Google Analytics",
+      "R (Foundational)"
+    ]
+  },
+  "languages": [
+    "Korean",
+    "English",
+    "Japanese",
+    "Mandarin Chinese"
+  ]
+}

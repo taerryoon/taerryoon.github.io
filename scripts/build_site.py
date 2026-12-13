@@ -1,0 +1,335 @@
+"""Build the checked-in static HTML. Run from any directory with Python 3.9+."""
+from datetime import date
+from html import escape
+import json
+from pathlib import Path
+from string import Template
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT = ROOT / "content"
+DOMAIN = "https://taerryoon.github.io/"
+NAME = "Taehoon Yoon"
+LINKEDIN = "https://www.linkedin.com/in/taehoon-terry-yoon/"
+PRIMARY_NAV = {"about": "About", "experience": "Experience", "blog": "Blog", "ask": "Ask AI"}
+CHECK = "--check" in sys.argv
+STALE = []
+WRITTEN = []
+
+
+def read_json(filename):
+    return json.loads((CONTENT / filename).read_text(encoding="utf-8"))
+
+
+IMAGES = read_json("images.json")
+EXPERIENCE = read_json("experience.json")
+ABOUT = read_json("about.json")
+POSTS = read_json("posts.json")
+SITE = read_json("site.json")
+SHELL = Template((CONTENT / "layout.html").read_text(encoding="utf-8"))
+
+
+def email_link():
+    email = SITE["professional_email"]
+    return f'<a href="mailto:{escape(email)}">Email</a>' if email else ""
+
+
+def photo(key, prefix, *, eager=False, css_class=""):
+    filename, width, height, alt = IMAGES[key]
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    class_attr = f' class="{css_class}"' if css_class else ""
+    return (
+        f'<img{class_attr} src="{prefix}assets/images/wix/{filename}" '
+        f'alt="{escape(alt)}" width="{width}" height="{height}" {loading}>'
+    )
+
+
+def paragraphs(items):
+    return "\n".join(f"<p>{escape(item)}</p>" for item in items)
+
+
+def time_html(value):
+    day = date.fromisoformat(value)
+    return f'<time datetime="{value}">{day:%b} {day.day}, {day.year}</time>'
+
+
+def heading(title, lead=""):
+    introduction = f'<p class="page-lead">{escape(lead)}</p>' if lead else ""
+    return f'<header class="page-heading"><h1>{escape(title)}</h1>{introduction}</header>'
+
+
+def back_link(section):
+    return f'<a class="back-link" href="../">← All {section}</a>'
+
+
+def render(path, title, description, body, *, active=None, image="terry-yoon.jpg"):
+    segments = path.split("/") if path else []
+    prefix = "../" * len(segments)
+    current = active if active is not None else path
+    links = []
+    for route, label in PRIMARY_NAV.items():
+        state = ""
+        if current == route:
+            state = ' aria-current="page"' if current == path else ' aria-current="location"'
+        links.append(f'<a href="{prefix}{route}/"{state}>{label}</a>')
+
+    canonical = DOMAIN + (path + "/" if path else "")
+    page_title = f"{title} | {NAME}" if path else NAME
+    result = SHELL.substitute(
+        title=escape(page_title),
+        description=escape(description),
+        canonical=canonical,
+        og_image=DOMAIN + "assets/images/" + image,
+        prefix=prefix,
+        primary_nav="\n        ".join(links),
+        home_url=prefix or "./",
+        home_state=' aria-current="page"' if not path else "",
+        body=body.strip(),
+        name=NAME,
+        year=date.today().year,
+        linkedin=LINKEDIN,
+        email=email_link(),
+    )
+    result = "\n".join(line.rstrip() for line in result.split("\n"))
+    output = ROOT / path / "index.html"
+    if CHECK:
+        if not output.exists() or output.read_text(encoding="utf-8") != result:
+            STALE.append(output.relative_to(ROOT))
+    else:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(result, encoding="utf-8")
+    WRITTEN.append(output)
+
+
+def render_home():
+    render("", NAME, "Personal website of Taehoon Yoon, also known as Terry Yoon, with work in international business, strategy, partnerships, marketing, and data analytics.", """
+    <div class="shell home">
+      <section class="home-feature" aria-labelledby="home-title">
+        <div class="home-intro">
+          <h1 id="home-title">Hi, I'm Taehoon,</h1>
+          <p class="home-lead home-greeting">but you can call me Terry.</p>
+          <p class="home-lead">I like to keep my feet on the ground and my eyes on the open skies.</p>
+          <p class="home-lead">I'm curious about how things work, how people connect, and how different perspectives can lead to better decisions.</p>
+          <p class="home-links"><a href="about/">A little more about me <span aria-hidden="true">↗</span></a></p>
+        </div>
+        <img class="home-portrait" src="assets/images/terry-yoon.jpg" alt="Taehoon Yoon in a dark pinstriped suit" width="800" height="1000" fetchpriority="high">
+      </section>
+    </div>
+    """)
+
+
+def render_about():
+    welcome = paragraphs(ABOUT["welcome"][1:])
+    overview = paragraphs(ABOUT["overview"])
+    activities = []
+    has_photos = any(activity.get("photos") for activity in ABOUT["campus_activities"])
+    for activity in ABOUT["campus_activities"]:
+        name = activity.get("display_name", activity["name"])
+        dates = activity.get("dates")
+        metadata = [part for part in (activity.get("organization") if activity.get("show_organization", True) else None, timeline_dates(dates) if dates else None) if part]
+        meta = f'<p class="about-secondary">{escape(" · ".join(metadata))}</p>' if metadata else ""
+        description = paragraphs(activity.get("paragraphs", [])) if activity.get("show_description", True) else ""
+        activities.append(f"""
+              <div class="campus-activity">
+                <h3 class="about-item-title">{escape(name)}</h3>
+                {meta}{description}
+                {photo_gallery(activity.get("photos", []), "../", name + " photographs")}
+              </div>""")
+    credentials = "\n".join(
+        f"""            <div>
+              <dt class="about-item-title">{escape(credential["name"])}</dt>
+              <dd class="about-secondary">{escape(credential["issuer"])}</dd>
+            </div>"""
+        for credential in ABOUT["credentials"]
+    )
+    render("about", "About", "Taehoon (Terry) Yoon’s background, education, campus involvement and credentials.", f"""
+    <div class="shell interior about-interior">
+      <div class="about-page">
+        <section aria-labelledby="about-title">
+          <h1 class="about-heading" id="about-title">About</h1>
+          {welcome}
+        </section>
+        <section aria-labelledby="interests">
+          <h2 class="about-heading" id="interests">Professional Interests</h2>
+          <p>I'm interested in business development, strategy, international business, partnerships, marketing, and data analytics.</p>
+          {overview}
+        </section>
+        <section id="education" aria-labelledby="education-title">
+          <h2 class="about-heading" id="education-title">Education</h2>
+          <h3 class="about-item-title">Purdue University</h3>
+          <p>B.S. Marketing, concentration in Data Analytics</p>
+          <p class="about-secondary">Expected May 2027</p>
+        </section>
+        <section id="campus-involvement" aria-labelledby="campus-title">
+          <h2 class="about-heading" id="campus-title">Campus Involvement</h2>
+          <div class="campus-activities">{"".join(activities)}</div>
+        </section>
+        <section aria-labelledby="credentials-title">
+          <h2 class="about-heading" id="credentials-title">Certifications &amp; Credentials</h2>
+          <dl class="about-credentials">
+{credentials}
+          </dl>
+        </section>
+      </div>
+      {photo_lightbox("../") if has_photos else ""}
+    </div>
+    """)
+
+
+def photo_gallery(images, prefix, label):
+    if not images:
+        return ""
+
+    links = "\n".join(
+        f'<a href="{prefix}assets/images/wix/{escape(IMAGES[key][0])}">{photo(key, prefix)}</a>'
+        for key in images
+    )
+    return f"""
+          <div class="experience-photos" role="group" aria-label="{escape(label)}">
+            {links}
+          </div>"""
+
+
+def photo_lightbox(prefix):
+    return f"""
+          <dialog class="experience-lightbox" aria-label="Enlarged photograph">
+            <form method="dialog">
+              <button type="submit" autofocus>Close photo</button>
+            </form>
+            <div class="experience-lightbox-image"></div>
+          </dialog>
+          <script src="{prefix}assets/js/experience-photos.js" defer></script>
+    """
+
+
+def timeline_dates(dates):
+    start, separator, end = dates.partition(" - ")
+    if not separator:
+        return start
+    if end != "Present" and start[-4:] == end[-4:]:
+        start = start.rsplit(" ", 1)[0]
+    return f"{start} – {end}"
+
+
+def render_experience():
+    icon = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{}</svg>')
+    calendar = icon.format('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18"/>')
+    pin = icon.format('<path d="M20 10c0 4.4-4.9 8.9-8 11-3.1-2.1-8-6.6-8-11a8 8 0 1 1 16 0Z"/>'
+                      '<circle cx="12" cy="10" r="2.5"/>')
+    entries = []
+    for entry in EXPERIENCE:
+        company = escape(entry["company"])
+        images = entry.get("photos", [])
+        roles = "\n".join(
+            f'<li class="timeline-role"><span class="timeline-dates meta">{escape(timeline_dates(role["dates"]))}</span>'
+            f'<span>{escape(role["title"])}</span></li>'
+            for role in entry["roles"]
+        )
+        entries.append(f"""
+        <li class="timeline-entry">
+          <h2>{company}</h2>
+          <ul class="timeline-roles">{roles}</ul>
+          <a class="timeline-link" href="{entry["slug"]}/" aria-label="View experience at {company}">View experience</a>
+        </li>""")
+        details = []
+        for role in entry["roles"]:
+            narrative = role.get("paragraphs", [])
+            description = f'<div class="job-description">{paragraphs(narrative)}</div>' if narrative else ""
+            details.append(f"""
+            <section class="job-role">
+              <h2>{escape(role["title"])}</h2>
+              <div class="job-meta meta">
+                <div>{calendar}<span>{escape(role["dates"])}</span></div>
+                <div>{pin}<span>{escape(role["location"])}</span></div>
+              </div>
+              {description}
+            </section>""")
+        render("experience/" + entry["slug"], entry["company"],
+               f"Roles and responsibilities at {entry['company']}.", f"""
+        <article class="shell interior detail experience-detail">
+          {back_link("experience")}
+          {heading(entry["company"])}{"".join(details)}{photo_gallery(images, "../../", "Experience photographs")}{photo_lightbox("../../") if images else ""}
+        </article>
+        """, active="experience")
+    render("experience", "Experience", "Terry Yoon’s work experience in the United States and South Korea.", f"""
+    <div class="shell interior timeline-page">
+      {heading("Experience")}
+      <ol class="career-timeline">{"".join(entries)}
+      </ol>
+    </div>
+    """)
+
+
+def render_blog():
+    entries = []
+    for post in POSTS:
+        preview = post.get("preview")
+        thumbnail = photo(preview, "../", css_class="blog-cover") if preview else ""
+        entries.append(f"""
+        <li><a class="blog-entry" href="{post["slug"]}/">
+          <div><span class="meta">{time_html(post["date"])}</span>
+          <h2>{escape(post["title"])}</h2></div>
+          {thumbnail}
+        </a></li>""")
+        article = (CONTENT / "posts" / (post["slug"] + ".html")).read_text(encoding="utf-8")
+        render("blog/" + post["slug"], post["title"], post["description"], f"""
+        <article class="shell interior detail article">
+          {back_link("posts")}
+          {heading(post["title"])}
+          <p class="meta detail-meta">{time_html(post["date"])}</p>
+          <div class="story">{article}</div>
+        </article>
+        """, active="blog", image="wix/" + IMAGES[preview][0] if preview else "terry-yoon.jpg")
+    intro = "Moments and reflections from my journey so far."
+    render("blog", "Blog", intro, f"""
+    <div class="shell interior blog-page">
+      {heading("Blog", intro)}
+      <ul class="blog-gallery">{"".join(entries)}
+      </ul>
+    </div>
+    """)
+
+
+def render_ask():
+    render("ask", "Ask AI", "Ask an AI assistant about Taehoon Yoon’s public background, experiences, skills, and interests.", """
+    <div class="shell interior ask-page">
+      <header class="ask-intro">
+        <h1>Curious about me?</h1>
+        <p>Ask my AI assistant about my background, experiences, skills, or interests.</p>
+      </header>
+      <button type="button" class="ask-text-button ask-new" hidden>New conversation</button>
+      <div class="ask-transcript" role="log" aria-label="Conversation" hidden></div>
+      <form class="ask-form" data-config="../assets/data/ask-config.json">
+        <label class="visually-hidden" for="ask-question">Your question</label>
+        <div class="ask-composer">
+          <textarea id="ask-question" rows="2" maxlength="500" placeholder="Ask anything about Terry..." required></textarea>
+          <button class="ask-send" type="submit" aria-label="Send question">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+          </button>
+        </div>
+        <div class="ask-verification"></div>
+        <p class="ask-status meta" role="status" aria-live="polite"></p>
+      </form>
+      <div class="ask-suggestions" aria-label="Suggested questions">
+        <button class="ask-text-button" type="button">What is Terry's professional background?</button>
+        <button class="ask-text-button" type="button">What did he work on at ICONIX?</button>
+        <button class="ask-text-button" type="button">What languages does Terry speak?</button>
+        <button class="ask-text-button" type="button">What are his professional interests?</button>
+      </div>
+      <p class="ask-disclosure meta">AI-generated answers based on approved public information.</p>
+      <noscript><p>The AI assistant requires JavaScript. You can still browse <a href="../about/">About</a> and <a href="../experience/">Experience</a>.</p></noscript>
+    </div>
+    <script src="../assets/js/ask.js" defer></script>
+    """)
+
+
+if __name__ == "__main__":
+    render_home()
+    render_about()
+    render_experience()
+    render_blog()
+    render_ask()
+    if STALE:
+        sys.exit("Rebuild these pages: " + ", ".join(map(str, STALE)))
+    print(f"{'Checked' if CHECK else 'Built'} {len(WRITTEN)} static pages.")
