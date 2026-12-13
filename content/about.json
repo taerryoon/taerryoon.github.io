@@ -58,11 +58,14 @@
     },
     {
       "name": "Korean Baseball Players (Korebaps)",
+      "photos": ["korebaps_pitching.jpeg"],
       "dates": "Aug 2021 - Present"
     },
     {
       "name": "Global Student Ambassador (GSA)",
       "display_name": "Global Student Ambassador",
+      "photos": ["global-ambassador-spring-2026.webp"],
+      "contain_photo": true,
       "show_description": false,
       "organization": "Purdue University International Students & Scholars",
       "dates": "Jan 2026 - May 2026",

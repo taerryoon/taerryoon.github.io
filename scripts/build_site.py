@@ -81,7 +81,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
-        stylesheet_query={"": "?v=6", "ask": "?v=5"}.get(path, ""),
+        stylesheet_query={"": "?v=6", "about": "?v=7", "ask": "?v=5"}.get(path, ""),
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -133,7 +133,7 @@ def render_about():
               <div class="campus-activity">
                 <h3 class="about-item-title">{escape(name)}</h3>
                 {meta}{description}
-                {photo_gallery(activity.get("photos", []), "../", name + " photographs")}
+                {photo_gallery(activity.get("photos", []), "../", name + " photographs", contain=activity.get("contain_photo", False))}
               </div>""")
     credentials = "\n".join(
         f"""            <div>
@@ -176,7 +176,7 @@ def render_about():
     """)
 
 
-def photo_gallery(images, prefix, label):
+def photo_gallery(images, prefix, label, *, contain=False):
     if not images:
         return ""
 
@@ -184,8 +184,9 @@ def photo_gallery(images, prefix, label):
         f'<a href="{prefix}assets/images/wix/{escape(IMAGES[key][0])}">{photo(key, prefix)}</a>'
         for key in images
     )
+    gallery_class = "experience-photos campus-photo-contain" if contain else "experience-photos"
     return f"""
-          <div class="experience-photos" role="group" aria-label="{escape(label)}">
+          <div class="{gallery_class}" role="group" aria-label="{escape(label)}">
             {links}
           </div>"""
 
