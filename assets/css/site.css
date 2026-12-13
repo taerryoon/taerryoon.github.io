@@ -336,8 +336,6 @@ html { scroll-padding-top: 5.75rem; }
 .job-description { margin-top: 1rem; }
 .job-description p + p { margin-top: 0.85rem; }
 .experience-detail .experience-inline-photo { margin-block: 1.5rem; }
-.experience-detail .experience-photo-contained { --experience-photo-fit: contain; }
-.experience-detail .experience-photo-contained > a { background: light-dark(#edeae6, #2c2926); }
 .experience-detail .experience-photos { grid-template-columns: minmax(0, 1fr); }
 .experience-detail :is(.experience-inline-photo, .experience-photos) a {
   display: block;
@@ -350,7 +348,7 @@ html { scroll-padding-top: 5.75rem; }
 .experience-detail :is(.experience-inline-photo, .experience-photos) img {
   width: 100%;
   height: 100%;
-  object-fit: var(--experience-photo-fit, cover);
+  object-fit: cover;
   object-position: center var(--experience-photo-y, 50%);
 }
 .experience-reference { font-size: 0.9rem; }

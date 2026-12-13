@@ -226,13 +226,12 @@ def experience_narrative(role, prefix):
         if "photo" in item:
             key = item["photo"]
             filename = IMAGES[key][0]
-            layout = " experience-photo-contained" if item.get("fit") == "contain" else ""
             focal_y = item.get("focal_y", 50)
             if not isinstance(focal_y, int) or not 0 <= focal_y <= 100:
                 raise ValueError(f"Invalid image focal point for {filename}: {focal_y}")
             position = f' style="--experience-photo-y: {focal_y}%"' if focal_y != 50 else ""
             asset = f"{prefix}assets/images/wix/{escape(filename)}"
-            markup = (f'<figure class="experience-inline-photo{layout}"{position}><a href="{asset}">{photo(key, prefix)}</a>'
+            markup = (f'<figure class="experience-inline-photo"{position}><a href="{asset}">{photo(key, prefix)}</a>'
                       f'<figcaption>{escape(item["caption"])}</figcaption></figure>')
         else:
             markup = (f'<p class="experience-reference"><a href="{escape(item["url"], quote=True)}" '
@@ -285,9 +284,7 @@ def render_experience():
         introduction = f'<div class="job-description experience-intro">{paragraphs(intro)}</div>' if intro else ""
         inline_photos = any("photo" in item for role in entry["roles"] for item in role.get("inline_content", []))
         lightbox = photo_lightbox("../../", inline=inline_photos) if images or inline_photos else ""
-        photo_styles = "?v=11" if images or inline_photos else None
-        if entry["slug"] in {"northeast-asia-contents", "republic-of-korea-air-force"}:
-            photo_styles = "?v=12"
+        photo_styles = "?v=13" if images or inline_photos else None
         render("experience/" + entry["slug"], entry["company"],
                entry.get("description", f"Roles and responsibilities at {entry['company']}."), f"""
         <article class="shell interior detail experience-detail">
