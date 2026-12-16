@@ -9,6 +9,41 @@
     "description": "In this individual academic project, I used Nike’s public SEC filings to investigate its direct-to-consumer revenue decline. I compiled and validated the revenue data, compared annual and comparable-quarter trends across regions and distribution channels, and built a Streamlit dashboard to explore the results.",
     "presentation": "assets/presentations/nike-dtc-revenue-analysis.pdf",
     "repository": "https://github.com/taerryoon/nike-dtc-revenue-analytics",
-    "published": true
+    "published": true,
+    "report": {
+      "summary": [
+        "This individual academic project investigates Nike's sustained direct-to-consumer (DTC) revenue decline through descriptive analysis of publicly available financial data from SEC filings. The analysis covers FY2024–FY2026 annual results and FY2027 Q1 performance across four geographic markets and two distribution channels."
+      ],
+      "methodology": [
+        "Following the Problem–Data–Insights–Deployment (PDID) framework, I compiled, structured, and validated financial datasets, conducted revenue trend analysis, year-over-year growth comparisons, regional contribution analysis, and distribution channel comparisons.",
+        "I then developed and deployed an interactive Streamlit dashboard using prompt engineering and AI-assisted Python development."
+      ],
+      "findings": [
+        [
+          "Sustained DTC contraction:",
+          "Nike Direct revenue declined by 17.7% ($3.80 billion) from FY2024 to FY2026."
+        ],
+        [
+          "Regional concentration:",
+          "North America accounted for 48.4% of the total decline, while Greater China experienced the steepest percentage decline of 21.0%."
+        ],
+        [
+          "Channel performance divergence:",
+          "Wholesale revenue recovered by 6.1% in FY2026, while Nike Direct revenue declined by 5.7%."
+        ],
+        [
+          "Changing revenue mix:",
+          "Nike Direct's share of Nike Brand revenue decreased from 43.6% to 39.2%."
+        ],
+        [
+          "Persistent revenue pressure:",
+          "Nike Direct revenue declined another 8.2% year over year in FY2027 Q1."
+        ]
+      ],
+      "conclusion": [
+        "The findings suggest that Nike should prioritize reviewing North America's performance based on its financial impact, investigate the underlying drivers of Greater China's revenue decline, and reassess its distribution channel strategy.",
+        "The deployed dashboard translates financial data into accessible, interactive insights, enabling non-technical decision-makers to explore performance trends and establish evidence-based business priorities without coding."
+      ]
+    }
   }
 ]

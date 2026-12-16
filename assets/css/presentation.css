@@ -72,3 +72,17 @@
   height: 100%;
   object-fit: contain;
 }
+
+.project-report h2 {
+  font-size: var(--editorial-item);
+  line-height: 1.3;
+}
+
+.project-report p + p, .project-report li + li {
+  margin-top: 0.65rem;
+}
+
+.project-report ul {
+  padding-inline-start: 1.35em;
+  list-style: disc;
+}

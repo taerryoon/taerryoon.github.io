@@ -300,6 +300,24 @@ def presentation_viewer(source):
       <script type="module" src="../../assets/js/presentation.js"></script>"""
 
 
+def project_report(project):
+    report = project.get("report")
+    if not report:
+        return '<div class="story">' + paragraphs([project["description"]]) + "</div>"
+
+    findings = "".join(
+        f"<li><strong>{escape(label)}</strong> {escape(text)}</li>"
+        for label, text in report["findings"]
+    )
+    return f"""
+          <div class="story project-report">
+            <section><h2>Summary</h2>{paragraphs(report["summary"])}</section>
+            <section><h2>Methodology</h2>{paragraphs(report["methodology"])}</section>
+            <section><h2>Key Findings</h2><ul>{findings}</ul></section>
+            <section><h2>Conclusion</h2>{paragraphs(report["conclusion"])}</section>
+          </div>"""
+
+
 def render_projects():
     intro = "Exploring business challenges through research, data, and strategy."
     entries = []
@@ -330,11 +348,11 @@ def render_projects():
         </li>""")
         render("projects/" + slug, project["title"], project["description"], f"""
         <article class="shell interior detail article">
-          <link rel="stylesheet" href="../../assets/css/presentation.css">
+          <link rel="stylesheet" href="../../assets/css/presentation.css?v=2">
           <p class="meta">{month}</p>
           {heading(project["title"])}
           <p class="meta">{context}</p>
-          <div class="story"><p>{description}</p></div>
+          {project_report(project)}
           {presentation_viewer("../../" + source)}
           <p><a href="{repository}" target="_blank" rel="noopener noreferrer">GitHub Repository
           <span aria-hidden="true">↗</span></a></p>
