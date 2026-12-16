@@ -44,6 +44,7 @@
         "The findings suggest that Nike should prioritize reviewing North America's performance based on its financial impact, investigate the underlying drivers of Greater China's revenue decline, and reassess its distribution channel strategy.",
         "The deployed dashboard translates financial data into accessible, interactive insights, enabling non-technical decision-makers to explore performance trends and establish evidence-based business priorities without coding."
       ]
-    }
+    },
+    "index_description": "Analyzed Nike's 17.7% decline in direct-to-consumer (DTC) revenue using public SEC filings, identified regional and distribution channel performance differences, and developed an interactive Streamlit dashboard to support business decision-making."
   }
 ]

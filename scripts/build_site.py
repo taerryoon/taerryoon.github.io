@@ -328,7 +328,7 @@ def render_projects():
         completed = project["completed"]
         month = f'<time datetime="{completed}">{date.fromisoformat(completed + "-01"):%B %Y}</time>'
         context = escape(" · ".join(project[key] for key in ("type", "course", "organization") if project.get(key)))
-        description = escape(project["description"])
+        description = escape(project.get("index_description", project["description"]))
         source = project["presentation"]
         if not (ROOT / source).is_file():
             raise ValueError(f"Missing approved presentation for {slug}: {source}")
@@ -342,7 +342,7 @@ def render_projects():
         <li class="blog-entry">
           <span class="meta">{month}</span>
           <h2>{title}</h2>
-          <p class="meta">{context}</p>
+          <p class="meta"><strong>{context}</strong></p>
           <p>{description}</p>
           <a class="blog-read" href="{escape(slug)}/" aria-label="View project: {title}">View project</a>
         </li>""")
