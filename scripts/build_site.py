@@ -341,7 +341,7 @@ def render_projects():
         entries.append(f"""
         <li class="blog-entry">
           <span class="meta">{month}</span>
-          <h2><a href="{escape(slug)}/">{title}</a></h2>
+          <h2>{title}</h2>
           <p class="meta">{context}</p>
           <p>{description}</p>
           <a class="blog-read" href="{escape(slug)}/" aria-label="View project: {title}">View project</a>
