@@ -303,7 +303,7 @@ def presentation_viewer(source):
 def project_report(project):
     report = project.get("report")
     if not report:
-        return '<div class="story">' + paragraphs([project["description"]]) + "</div>"
+        return '<div class="story project-report">' + paragraphs([project["description"]]) + "</div>"
 
     findings = "".join(
         f"<li><strong>{escape(label)}</strong> {escape(text)}</li>"
@@ -348,7 +348,7 @@ def render_projects():
         </li>""")
         render("projects/" + slug, project["title"], project["description"], f"""
         <article class="shell interior detail article">
-          <link rel="stylesheet" href="../../assets/css/presentation.css?v=4">
+          <link rel="stylesheet" href="../../assets/css/presentation.css?v=5">
           <p class="meta project-meta">{month}</p>
           {heading(project["title"])}
           <p class="meta project-meta">{context}</p>
