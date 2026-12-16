@@ -75,6 +75,7 @@
 
 .project-report h2 {
   font-size: var(--editorial-item);
+  font-weight: 700;
   line-height: 1.3;
 }
 

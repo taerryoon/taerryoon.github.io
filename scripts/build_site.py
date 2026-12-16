@@ -348,7 +348,7 @@ def render_projects():
         </li>""")
         render("projects/" + slug, project["title"], project["description"], f"""
         <article class="shell interior detail article">
-          <link rel="stylesheet" href="../../assets/css/presentation.css?v=2">
+          <link rel="stylesheet" href="../../assets/css/presentation.css?v=3">
           <p class="meta">{month}</p>
           {heading(project["title"])}
           <p class="meta">{context}</p>
