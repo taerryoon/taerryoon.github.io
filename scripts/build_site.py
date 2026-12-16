@@ -340,18 +340,18 @@ def render_projects():
         )
         entries.append(f"""
         <li class="blog-entry">
-          <span class="meta">{month}</span>
+          <span class="meta project-meta">{month}</span>
           <h2>{title}</h2>
-          <p class="meta"><strong>{context}</strong></p>
+          <p class="meta project-meta">{context}</p>
           <p>{description}</p>
           <a class="blog-read" href="{escape(slug)}/" aria-label="View project: {title}">View project</a>
         </li>""")
         render("projects/" + slug, project["title"], project["description"], f"""
         <article class="shell interior detail article">
-          <link rel="stylesheet" href="../../assets/css/presentation.css?v=3">
-          <p class="meta">{month}</p>
+          <link rel="stylesheet" href="../../assets/css/presentation.css?v=4">
+          <p class="meta project-meta">{month}</p>
           {heading(project["title"])}
-          <p class="meta">{context}</p>
+          <p class="meta project-meta">{context}</p>
           {project_report(project)}
           {presentation_viewer("../../" + source)}
           <p><a href="{repository}" target="_blank" rel="noopener noreferrer">GitHub Repository
@@ -363,6 +363,7 @@ def render_projects():
         """, active="projects")
     render("projects", "Projects", intro, f"""
     <div class="shell interior blog-page">
+      <link rel="stylesheet" href="../assets/css/presentation.css?v=4">
       {heading("Projects", intro)}
       <ul class="blog-archive">{"".join(entries)}
       </ul>
