@@ -101,7 +101,7 @@
     links.className = "ask-sources";
     for (const source of sources.slice(0, 4)) {
       if (typeof source?.title !== "string" || typeof source.path !== "string" ||
-          !/^\/(?:about\/|experience\/(?:[a-z0-9-]+\/)?|blog\/(?:[a-z0-9-]+\/)?)?(?:#[a-z0-9-]+)?$/.test(source.path)) continue;
+          !/^\/(?:about\/|experience\/(?:[a-z0-9-]+\/)?|(?:blog|projects)\/(?:[a-z0-9-]+\/)?)?(?:#[a-z0-9-]+)?$/.test(source.path)) continue;
       const link = document.createElement("a");
       link.href = source.path;
       link.textContent = source.title;

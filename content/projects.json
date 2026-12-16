@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "nike-dtc-revenue-analysis",
+    "title": "Nike DTC Revenue Analysis",
+    "completed": "2026-12",
+    "type": "Individual Project",
+    "course": "QM 389 — Using AI for Business Analytics",
+    "organization": "Purdue University",
+    "description": "In this individual academic project, I used Nike’s public SEC filings to investigate its direct-to-consumer revenue decline. I compiled and validated the revenue data, compared annual and comparable-quarter trends across regions and distribution channels, and built a Streamlit dashboard to explore the results.",
+    "presentation": "assets/presentations/nike-dtc-revenue-analysis.pdf",
+    "repository": "https://github.com/taerryoon/nike-dtc-revenue-analytics",
+    "published": true
+  }
+]

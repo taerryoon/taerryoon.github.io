@@ -11,7 +11,7 @@ CONTENT = ROOT / "content"
 DOMAIN = "https://taerryoon.github.io/"
 NAME = "Taehoon Yoon"
 LINKEDIN = "https://www.linkedin.com/in/taehoon-terry-yoon/"
-PRIMARY_NAV = {"about": "About", "experience": "Experience", "blog": "Blog", "ask": "Ask AI"}
+PRIMARY_NAV = {"about": "About", "experience": "Experience", "projects": "Projects", "blog": "Blog", "ask": "Ask AI"}
 CHECK = "--check" in sys.argv
 STALE = []
 WRITTEN = []
@@ -25,6 +25,7 @@ IMAGES = read_json("images.json")
 EXPERIENCE = read_json("experience.json")
 ABOUT = read_json("about.json")
 POSTS = read_json("posts.json")
+PROJECTS = read_json("projects.json")
 SITE = read_json("site.json")
 SHELL = Template((CONTENT / "layout.html").read_text(encoding="utf-8"))
 
@@ -277,6 +278,80 @@ def render_experience():
     """)
 
 
+def presentation_viewer(source):
+    def icon(path):
+        return (f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" '
+                f'stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                f'<path d="{path}"/></svg>')
+
+    return f"""
+      <section class="presentation" data-pdf="{escape(source, quote=True)}" tabindex="0" aria-label="Project presentation">
+        <div class="presentation-stage"><canvas role="img" aria-label="Presentation slide" hidden></canvas></div>
+        <p class="presentation-status" role="status">Loading presentation…</p>
+        <noscript><p>Enable JavaScript to view the presentation.</p></noscript>
+        <div class="presentation-controls" hidden>
+          <button type="button" data-previous aria-label="Previous slide" disabled>{icon("m15 18-6-6 6-6")}</button>
+          <output aria-live="polite" aria-label="Slide position"></output>
+          <button type="button" data-next aria-label="Next slide" disabled>{icon("m9 18 6-6-6-6")}</button>
+          <button type="button" data-expand aria-label="Enter full screen">{icon("M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5")}</button>
+        </div>
+      </section>
+      <dialog class="presentation-dialog" aria-label="Full-screen presentation"></dialog>
+      <script type="module" src="../../assets/js/presentation.js"></script>"""
+
+
+def render_projects():
+    intro = "Exploring business challenges through research, data, and strategy."
+    entries = []
+    for project in sorted(PROJECTS, key=lambda item: item["completed"], reverse=True):
+        if not project["published"]:
+            continue
+        slug, title = project["slug"], escape(project["title"])
+        completed = project["completed"]
+        month = f'<time datetime="{completed}">{date.fromisoformat(completed + "-01"):%B %Y}</time>'
+        context = escape(" · ".join(project[key] for key in ("type", "course", "organization") if project.get(key)))
+        description = escape(project["description"])
+        source = project["presentation"]
+        if not (ROOT / source).is_file():
+            raise ValueError(f"Missing approved presentation for {slug}: {source}")
+        repository = escape(project["repository"], quote=True)
+        application = project.get("application")
+        application_link = (
+            f'<p><a href="{escape(application, quote=True)}" target="_blank" rel="noopener noreferrer">'
+            'Interactive Application <span aria-hidden="true">↗</span></a></p>' if application else ""
+        )
+        entries.append(f"""
+        <li class="blog-entry">
+          <span class="meta">{month}</span>
+          <h2><a href="{escape(slug)}/">{title}</a></h2>
+          <p class="meta">{context}</p>
+          <p>{description}</p>
+          <a class="blog-read" href="{escape(slug)}/" aria-label="View project: {title}">View project</a>
+        </li>""")
+        render("projects/" + slug, project["title"], project["description"], f"""
+        <article class="shell interior detail article">
+          <link rel="stylesheet" href="../../assets/css/presentation.css">
+          <p class="meta">{month}</p>
+          {heading(project["title"])}
+          <p class="meta">{context}</p>
+          <div class="story"><p>{description}</p></div>
+          {presentation_viewer("../../" + source)}
+          <p><a href="{repository}" target="_blank" rel="noopener noreferrer">GitHub Repository
+          <span aria-hidden="true">↗</span></a></p>
+          <p class="meta">Explore the datasets, source code, and project documentation.</p>
+          {application_link}
+          <p class="project-back"><a class="back-link" href="../">← Back to Projects</a></p>
+        </article>
+        """, active="projects")
+    render("projects", "Projects", intro, f"""
+    <div class="shell interior blog-page">
+      {heading("Projects", intro)}
+      <ul class="blog-archive">{"".join(entries)}
+      </ul>
+    </div>
+    """)
+
+
 def render_blog():
     entries = []
     for post in POSTS:
@@ -344,7 +419,7 @@ def render_ask():
       <p class="ask-disclosure meta">AI-generated responses based on information provided by Terry.</p>
       <noscript><p>The AI assistant requires JavaScript. You can still browse <a href="../about/">About</a> and <a href="../experience/">Experience</a>.</p></noscript>
     </div>
-    <script src="../assets/js/ask.js?v=5" defer></script>
+    <script src="../assets/js/ask.js?v=6" defer></script>
     """)
 
 
@@ -352,6 +427,7 @@ if __name__ == "__main__":
     render_home()
     render_about()
     render_experience()
+    render_projects()
     render_blog()
     render_ask()
     if STALE:
