@@ -81,6 +81,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
+        site_css_version=16 if active == "blog" else 15,
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -383,7 +384,7 @@ def render_blog():
         </a></li>""")
         article = (CONTENT / "posts" / (post["slug"] + ".html")).read_text(encoding="utf-8")
         render("blog/" + post["slug"], post["title"], post["description"], f"""
-        <article class="shell interior detail article">
+        <article class="shell interior detail article blog-article">
           {back_link("posts")}
           {heading(post["title"])}
           <p class="meta detail-meta">{time_html(post["date"])}</p>
