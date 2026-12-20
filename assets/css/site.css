@@ -367,7 +367,6 @@ html { scroll-padding-top: 5.75rem; }
 .article .story figure img { max-height: none; }
 .blog-article .story { color: var(--muted); }
 .blog-article .story :is(h2, h3, h4, h5, h6) { color: var(--ink); }
-.blog-article .story figcaption { font-family: var(--serif); }
 /* Ask AI uses its own neutral colors inside the conversation panel. */
 .ask-page {
   --width: 46rem;
