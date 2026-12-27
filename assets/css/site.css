@@ -622,7 +622,13 @@ html { scroll-padding-top: 5.75rem; }
 
 .home-map { position: relative; }
 
-.home-map svg { display: block; width: 100%; height: auto; }
+.home-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Widen the map by 18% relative to its projected aspect ratio. */
+  aspect-ratio: 1134.452 / 422.1;
+}
 .home-map-land { fill: light-dark(#b5a28d, #756555); }
 
 .home-map-routes {
