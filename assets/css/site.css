@@ -132,17 +132,33 @@ html { scroll-padding-top: 5.75rem; }
 
 .home { padding-block: clamp(3rem, 7vw, 6.4rem); }
 .home-feature {
+  --home-track-gap: clamp(2rem, 5.6vw, 5.6rem);
+  --home-gap-reduction: clamp(0.5rem, 1.5vw, 1.5rem);
   display: grid;
   grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(2rem, 5.6vw, 5.6rem);
+  align-items: start;
+  /* Reduce the gap and grid width equally to preserve both track widths. */
+  width: calc(100% - var(--home-gap-reduction));
+  column-gap: calc(var(--home-track-gap) - var(--home-gap-reduction));
 }
 .home h1 {
   font-size: clamp(2.45rem, 4.5vw, 4rem);
   line-height: 1.03;
   letter-spacing: -0.058em;
 }
-.home-copy { max-width: 31rem; }
+.home-intro {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.home-copy {
+  display: grid;
+  flex: 1;
+  align-content: space-between;
+  row-gap: clamp(1rem, 2vw, 1.5rem);
+  max-width: 31rem;
+}
 .home-lead {
   margin-top: clamp(1rem, 2.2vw, 1.55rem);
   font: 400 clamp(1rem, 1.5vw, 1.125rem)/1.65 var(--sans);
@@ -575,12 +591,12 @@ html { scroll-padding-top: 5.75rem; }
   .wordmark { font-size: 1.42rem; }
   .menu-toggle { display: inline-flex; grid-column: 2; grid-row: 1; min-width: 2.75rem; }
   .site-nav { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; padding-bottom: 0.65rem; }
-  .home-feature { gap: clamp(1.5rem, 5vw, 3rem); }
+  .home-feature { --home-track-gap: clamp(1.5rem, 5vw, 3rem); }
 }
 
 @media (max-width: 42rem) {
   .home-feature, .campus-activities, .about-credentials, .experience-photos { grid-template-columns: minmax(0, 1fr); }
-  .home-feature { row-gap: clamp(1.6rem, 6vw, 2.25rem); }
+  .home-feature { width: 100%; row-gap: clamp(1.6rem, 6vw, 2.25rem); }
   .career-timeline { --date-column: 0.25rem; --timeline-gap: 1.2rem; }
   .timeline-role { grid-template-columns: minmax(0, 1fr); margin-inline-start: calc(var(--date-column) + var(--timeline-gap)); }
   .timeline-role + .timeline-role { margin-block-start: 0.35rem; }
@@ -679,8 +695,4 @@ html { scroll-padding-top: 5.75rem; }
     background: var(--accent);
     transform: translate(-50%, -50%) scale(1.35);
   }
-}
-
-@media (width > 42rem) {
-  .home-portrait { align-self: end; }
 }
