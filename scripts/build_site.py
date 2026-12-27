@@ -118,7 +118,7 @@ def render_home():
 {world_map}
           </div>
         </div>
-        <img class="home-portrait" src="assets/images/terry-yoon.jpg" alt="Taehoon Yoon in a dark pinstriped suit" width="800" height="1000" fetchpriority="high" draggable="false">
+        <img class="home-portrait" src="assets/images/home-headshot.webp" alt="Taehoon Yoon in a dark pinstriped suit" width="872" height="1090" fetchpriority="high" draggable="false">
       </section>
     </div>
     """)
