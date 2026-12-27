@@ -142,8 +142,9 @@ html { scroll-padding-top: 5.75rem; }
   line-height: 1.03;
   letter-spacing: -0.058em;
 }
+.home-intro { --home-copy-width: 31rem; }
 .home-lead {
-  max-width: 31rem;
+  max-width: var(--home-copy-width);
   margin-top: clamp(1rem, 2.2vw, 1.55rem);
   font: 400 clamp(1rem, 1.5vw, 1.125rem)/1.65 var(--sans);
 }
@@ -600,18 +601,17 @@ html { scroll-padding-top: 5.75rem; }
 
 .home-map {
   position: relative;
-  /* The left grid track is 1.52 times the width of the portrait track. */
-  width: calc(100% / 1.52);
+  width: min(100%, var(--home-copy-width));
   margin-block-start: clamp(0.75rem, 2vw, 1.5rem);
 }
 
 .home-map svg { display: block; width: 100%; height: auto; }
-.home-map-land { fill: light-dark(#e8dfd3, #3e3730); }
+.home-map-land { fill: light-dark(#b5a28d, #756555); }
 
 .home-map-routes {
   fill: none;
-  stroke: light-dark(#927660, #ad9077);
-  stroke-width: 2;
+  stroke: light-dark(#70523e, #d4b598);
+  stroke-width: 2.5;
   stroke-linecap: round;
   stroke-dasharray: 0.1 6.5;
 }
@@ -638,11 +638,11 @@ html { scroll-padding-top: 5.75rem; }
   position: absolute;
   left: calc(-1 * var(--hit-x, -12px));
   top: calc(-1 * var(--hit-y, -12px));
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: light-dark(#805c44, #d7a986);
+  background: light-dark(#5e3e2d, #edc5a4);
   content: "";
 }
 
@@ -686,10 +686,6 @@ html { scroll-padding-top: 5.75rem; }
   }
 }
 
-@media (min-width: 42.001rem) {
+@media (width > 42rem) {
   .home-portrait { align-self: end; }
-}
-
-@media (max-width: 42rem) {
-  .home-map { width: min(100%, 27rem); }
 }
