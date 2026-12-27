@@ -81,7 +81,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
-        site_css_version=17 if active == "blog" else 15,
+        site_css_version=18 if not path else (17 if active == "blog" else 15),
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -103,6 +103,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
 
 
 def render_home():
+    world_map = (CONTENT / "home-map.html").read_text(encoding="utf-8").rstrip()
     render("", NAME, "Personal website of Taehoon Yoon, also known as Terry Yoon, with work in international business, strategy, partnerships, marketing, and data analytics.", """
     <div class="shell home">
       <section class="home-feature" aria-labelledby="home-title">
@@ -114,6 +115,7 @@ def render_home():
         </div>
         <img class="home-portrait" src="assets/images/terry-yoon.jpg" alt="Taehoon Yoon in a dark pinstriped suit" width="800" height="1000" fetchpriority="high" draggable="false">
       </section>
+{world_map}
     </div>
     """)
 

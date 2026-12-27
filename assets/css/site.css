@@ -595,3 +595,45 @@ html { scroll-padding-top: 5.75rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+.home { padding-block-end: clamp(1.25rem, 3vw, 2.75rem); }
+
+.home-map {
+  display: block;
+  width: min(100%, 56rem);
+  height: auto;
+  margin: clamp(2rem, 5vw, 4rem) auto 0;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.home-map-land { fill: light-dark(#e8dfd3, #3e3730); }
+
+.home-map-routes,
+.home-map-city path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.home-map-routes {
+  color: light-dark(#927660, #ad9077);
+  stroke-dasharray: 0.1 6.5;
+}
+
+.home-map-city path { opacity: 0.62; }
+.home-map-city circle { fill: light-dark(#805c44, #d7a986); }
+.home-map-city text { fill: currentColor; }
+.home-map-city:hover { color: var(--ink); }
+.home-map-city:hover circle { fill: var(--accent); r: 7px; }
+
+@media (max-width: 48rem) {
+  .home-map { font-size: 27px; }
+}
+
+@media (max-width: 31rem) {
+  .home-map { font-size: 38px; }
+}
