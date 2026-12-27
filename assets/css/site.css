@@ -142,9 +142,8 @@ html { scroll-padding-top: 5.75rem; }
   line-height: 1.03;
   letter-spacing: -0.058em;
 }
-.home-intro { --home-copy-width: 31rem; }
+.home-copy { max-width: 31rem; }
 .home-lead {
-  max-width: var(--home-copy-width);
   margin-top: clamp(1rem, 2.2vw, 1.55rem);
   font: 400 clamp(1rem, 1.5vw, 1.125rem)/1.65 var(--sans);
 }
@@ -599,11 +598,7 @@ html { scroll-padding-top: 5.75rem; }
 
 .home { padding-block-end: clamp(1.25rem, 3vw, 2.75rem); }
 
-.home-map {
-  position: relative;
-  width: min(100%, var(--home-copy-width));
-  margin-block-start: clamp(0.75rem, 2vw, 1.5rem);
-}
+.home-map { position: relative; }
 
 .home-map svg { display: block; width: 100%; height: auto; }
 .home-map-land { fill: light-dark(#b5a28d, #756555); }
