@@ -81,7 +81,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
         canonical=canonical,
         og_image=DOMAIN + "assets/images/" + image,
         prefix=prefix,
-        site_css_version=18 if not path else (17 if active == "blog" else 15),
+        site_css_version=19 if not path else (17 if active == "blog" else 15),
         primary_nav="\n        ".join(links),
         home_url=prefix or "./",
         home_state=' aria-current="page"' if not path else "",
@@ -112,10 +112,10 @@ def render_home():
           <p class="home-lead">Hi, I'm Taehoon, but you can call me Terry.</p>
           <p class="home-lead">I'm curious about how things work, how people connect, and how different perspectives can lead to better decisions.</p>
           <p class="home-links"><a href="about/">A little more about me <span aria-hidden="true">↗</span></a></p>
+{world_map}
         </div>
         <img class="home-portrait" src="assets/images/terry-yoon.jpg" alt="Taehoon Yoon in a dark pinstriped suit" width="800" height="1000" fetchpriority="high" draggable="false">
       </section>
-{world_map}
     </div>
     """)
 

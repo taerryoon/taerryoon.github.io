@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://taerryoon.github.io/assets/images/terry-yoon.jpg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
   <script src="assets/js/site.js?v=3"></script>
-  <link rel="stylesheet" href="assets/css/site.css?v=18">
+  <link rel="stylesheet" href="assets/css/site.css?v=19">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -44,38 +44,37 @@
           <p class="home-lead">Hi, I'm Taehoon, but you can call me Terry.</p>
           <p class="home-lead">I'm curious about how things work, how people connect, and how different perspectives can lead to better decisions.</p>
           <p class="home-links"><a href="about/">A little more about me <span aria-hidden="true">↗</span></a></p>
+          <div class="home-map">
+            <svg viewBox="0 0 1000 484" aria-hidden="true">
+            <use class="home-map-land" href="assets/images/world-land.svg#land"/>
+            <g class="home-map-routes" aria-hidden="true">
+              <path d="M290.9 100.4 Q544 10 810.8 109.6"/>
+              <path d="M780.9 102.1 Q799 92 810.8 109.6"/>
+              <path d="M807.5 130.5 Q821 124 810.8 109.6"/>
+            </g>
+            </svg>
+            <!-- Marker positions use the same Equal Earth projection as the land. -->
+            <div class="home-map-city home-map-city--west-lafayette" style="--x: 29.09%; --y: 20.743802%">
+              <button type="button" aria-label="West Lafayette" aria-expanded="false" aria-controls="map-label-west-lafayette"></button>
+              <span id="map-label-west-lafayette">West Lafayette</span>
+            </div>
+            <div class="home-map-city home-map-city--beijing" style="--x: 78.09%; --y: 21.095041%">
+              <button type="button" aria-label="Beijing" aria-expanded="false" aria-controls="map-label-beijing"></button>
+              <span id="map-label-beijing">Beijing</span>
+            </div>
+            <div class="home-map-city home-map-city--seoul" style="--x: 81.08%; --y: 22.644628%">
+              <button type="button" aria-label="Seoul" aria-expanded="false" aria-controls="map-label-seoul"></button>
+              <span id="map-label-seoul">Seoul</span>
+            </div>
+            <div class="home-map-city home-map-city--shanghai" style="--x: 80.75%; --y: 26.962810%">
+              <button type="button" aria-label="Shanghai" aria-expanded="false" aria-controls="map-label-shanghai"></button>
+              <span id="map-label-shanghai">Shanghai</span>
+            </div>
+          </div>
+          <script src="assets/js/home-map.js" defer></script>
         </div>
         <img class="home-portrait" src="assets/images/terry-yoon.jpg" alt="Taehoon Yoon in a dark pinstriped suit" width="800" height="1000" fetchpriority="high" draggable="false">
       </section>
-      <svg class="home-map" viewBox="0 0 1000 484" role="img" aria-label="World map connecting Seoul, Shanghai, Beijing, and West Lafayette">
-        <use class="home-map-land" href="assets/images/world-land.svg#land"/>
-        <g class="home-map-routes" aria-hidden="true">
-          <path d="M290.9 100.4 Q544 10 810.8 109.6"/>
-          <path d="M780.9 102.1 Q799 92 810.8 109.6"/>
-          <path d="M807.5 130.5 Q821 124 810.8 109.6"/>
-        </g>
-        <!-- GeoNames city centers, projected with the same Equal Earth projection as the land. -->
-        <g class="home-map-city" aria-hidden="true">
-          <path d="M290.9 100.4 290.9 116"/>
-          <circle cx="290.9" cy="100.4" r="5"/>
-          <text x="291" y="152" text-anchor="middle">West Lafayette</text>
-        </g>
-        <g class="home-map-city" aria-hidden="true">
-          <path d="M780.9 102.1 763 79"/>
-          <circle cx="780.9" cy="102.1" r="5"/>
-          <text x="756" y="77" text-anchor="end">Beijing</text>
-        </g>
-        <g class="home-map-city" aria-hidden="true">
-          <path d="M810.8 109.6 832 109.6"/>
-          <circle cx="810.8" cy="109.6" r="5"/>
-          <text x="840" y="121">Seoul</text>
-        </g>
-        <g class="home-map-city" aria-hidden="true">
-          <path d="M807.5 130.5 791 155"/>
-          <circle cx="807.5" cy="130.5" r="5"/>
-          <text x="784" y="174" text-anchor="end">Shanghai</text>
-        </g>
-      </svg>
     </div>
   </main>
   <footer class="site-footer">

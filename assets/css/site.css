@@ -599,41 +599,97 @@ html { scroll-padding-top: 5.75rem; }
 .home { padding-block-end: clamp(1.25rem, 3vw, 2.75rem); }
 
 .home-map {
-  display: block;
-  width: min(100%, 56rem);
-  height: auto;
-  margin: clamp(2rem, 5vw, 4rem) auto 0;
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 19px;
-  font-weight: 400;
+  position: relative;
+  /* The left grid track is 1.52 times the width of the portrait track. */
+  width: calc(100% / 1.52);
+  margin-block-start: clamp(0.75rem, 2vw, 1.5rem);
 }
 
+.home-map svg { display: block; width: 100%; height: auto; }
 .home-map-land { fill: light-dark(#e8dfd3, #3e3730); }
 
-.home-map-routes,
-.home-map-city path {
+.home-map-routes {
   fill: none;
-  stroke: currentColor;
+  stroke: light-dark(#927660, #ad9077);
   stroke-width: 2;
   stroke-linecap: round;
-}
-
-.home-map-routes {
-  color: light-dark(#927660, #ad9077);
   stroke-dasharray: 0.1 6.5;
 }
 
-.home-map-city path { opacity: 0.62; }
-.home-map-city circle { fill: light-dark(#805c44, #d7a986); }
-.home-map-city text { fill: currentColor; }
-.home-map-city:hover { color: var(--ink); }
-.home-map-city:hover circle { fill: var(--accent); r: 7px; }
-
-@media (max-width: 48rem) {
-  .home-map { font-size: 27px; }
+.home-map-city {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
 }
 
-@media (max-width: 31rem) {
-  .home-map { font-size: 38px; }
+.home-map-city button {
+  position: absolute;
+  left: var(--hit-x, -12px);
+  top: var(--hit-y, -12px);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.home-map-city button::before {
+  position: absolute;
+  left: calc(-1 * var(--hit-x, -12px));
+  top: calc(-1 * var(--hit-y, -12px));
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: light-dark(#805c44, #d7a986);
+  content: "";
+}
+
+.home-map-city--beijing { --hit-x: -22px; --hit-y: -20px; }
+.home-map-city--seoul { --hit-x: -2px; --hit-y: -21px; }
+.home-map-city--shanghai { --hit-x: -14px; --hit-y: 0px; }
+
+.home-map-city span {
+  position: absolute;
+  z-index: 1;
+  top: 11px;
+  right: 6px;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.2rem;
+  background: var(--page);
+  color: var(--muted);
+  font: 400 0.75rem/1.35 var(--sans);
+  white-space: nowrap;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.home-map-city--west-lafayette span { left: -6px; right: auto; }
+.home-map-city--beijing span { top: auto; bottom: 10px; }
+.home-map-city--seoul span { top: 10px; left: 6px; right: auto; transform: translateX(-25%); }
+
+.home-map-city:not([data-dismissed]) button:is(:focus-visible, [aria-expanded="true"]) + span {
+  visibility: visible;
+}
+
+.home-map-city button:is(:focus-visible, [aria-expanded="true"])::before {
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(1.35);
+}
+
+@media (hover: hover) {
+  .home-map-city:not([data-dismissed]) button:hover + span { visibility: visible; }
+  .home-map-city button:hover::before {
+    background: var(--accent);
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+}
+
+@media (min-width: 42.001rem) {
+  .home-portrait { align-self: end; }
+}
+
+@media (max-width: 42rem) {
+  .home-map { width: min(100%, 27rem); }
 }
