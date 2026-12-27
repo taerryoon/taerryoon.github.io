@@ -155,10 +155,16 @@ html { scroll-padding-top: 5.75rem; }
 .home-copy {
   display: grid;
   flex: 1;
-  align-content: space-between;
-  row-gap: clamp(1rem, 2vw, 1.5rem);
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  row-gap: clamp(1rem, 2.5vw, 2rem);
   max-width: 31rem;
 }
+.home-prose {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .home-lead {
   margin-top: clamp(1rem, 2.2vw, 1.55rem);
   font: 400 clamp(1rem, 1.5vw, 1.125rem)/1.65 var(--sans);
