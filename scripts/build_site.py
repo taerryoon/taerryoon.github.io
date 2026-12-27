@@ -104,7 +104,7 @@ def render(path, title, description, body, *, active=None, image="terry-yoon.jpg
 
 def render_home():
     world_map = (CONTENT / "home-map.html").read_text(encoding="utf-8").rstrip()
-    render("", NAME, "Personal website of Taehoon Yoon, also known as Terry Yoon, with work in international business, strategy, partnerships, marketing, and data analytics.", """
+    render("", NAME, "Personal website of Taehoon Yoon, also known as Terry Yoon, with work in international business, strategy, partnerships, marketing, and data analytics.", f"""
     <div class="shell home">
       <section class="home-feature" aria-labelledby="home-title">
         <div class="home-intro">
